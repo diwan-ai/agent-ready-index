@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.jpg" alt="Agent-Ready Index: an Islamic star pattern turning into circuit lines (AI-generated image)" width="100%"></p>
+
 # The Agent-Ready Index
 
 [العربية](README.ar.md)
