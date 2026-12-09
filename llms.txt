@@ -1,0 +1,20 @@
+# Agent-Ready Index
+
+> The Agent-Ready Index is a public, monthly score (0 to 100) of how ready companies and government platforms in the MENA region are for AI agents. It uses only public evidence: an official MCP server, public API docs, an OpenAPI description, an llms.txt file, agent-readable docs, safe agent sign-in, and Arabic support. It is part of Diwan (ديوان), an open-source community project: the open record of Arabic and MENA AI. Data is CC0, code is MIT. Every page has an Arabic version (X.md) and an English version (X.en.md).
+
+## Docs
+
+- [README (English)](https://github.com/diwan-ai/agent-ready-index/blob/main/README.en.md): What the index is, what it measures, and its status.
+- [README (Arabic)](https://github.com/diwan-ai/agent-ready-index/blob/main/README.md): The same in Arabic.
+- [Scoring method (English)](https://github.com/diwan-ai/agent-ready-index/blob/main/METHOD.en.md): Items, points, grades and rules.
+- [Scoring method (Arabic)](https://github.com/diwan-ai/agent-ready-index/blob/main/METHOD.md): The same in Arabic.
+
+## Data
+
+- [Organisations to scan](https://github.com/diwan-ai/agent-ready-index/blob/main/data/targets.yaml): Name, sector and country of each organisation in the first scan.
+
+## Optional
+
+- [Guide for AI agents](https://github.com/diwan-ai/agent-ready-index/blob/main/AGENTS.md): Folder layout, commands and rules for AI coding agents.
+- [Diwan directory](https://github.com/diwan-ai/diwan): The open record of Arabic and MENA AI resources.
+- [Diwan organisation](https://github.com/diwan-ai): All Diwan repos.

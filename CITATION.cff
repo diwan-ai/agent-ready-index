@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use the Agent-Ready Index, please cite it as below."
+type: dataset
+title: "Agent-Ready Index: how ready MENA organisations are for AI agents"
+abstract: "The Agent-Ready Index is a public, monthly 0-100 score of how ready companies and government platforms in the MENA region are for AI agents, based only on public evidence; the data is CC0 and the code is MIT."
+authors:
+  - name: "Diwan contributors"
+repository-code: "https://github.com/diwan-ai/agent-ready-index"
+url: "https://diwan-ai.github.io"
+license: MIT
+keywords:
+  - Arabic
+  - MENA
+  - AI
+  - LLM
+  - MCP
+  - agents
+  - AI agents
+  - agent readiness
+  - llms.txt
+  - Saudi Arabia
+  - UAE
+  - Egypt
+date-released: "2026-12-10"
