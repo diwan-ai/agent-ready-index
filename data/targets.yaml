@@ -1,0 +1,22 @@
+# Organisations for the first scan. Fill `website` from the organisation's own site before scanning.
+# Do not guess a website or a score. Every score must link to public evidence (see METHOD.md).
+- { name: Salla, sector: e-commerce, country: SA }
+- { name: Zid, sector: e-commerce, country: SA }
+- { name: Tamara, sector: fintech, country: SA }
+- { name: Tabby, sector: fintech, country: AE }
+- { name: Moyasar, sector: payments, country: SA }
+- { name: HyperPay, sector: payments, country: SA }
+- { name: Tap Payments, sector: payments, country: KW }
+- { name: Paymob, sector: payments, country: EG }
+- { name: Fawry, sector: payments, country: EG }
+- { name: Lean Technologies, sector: open-banking, country: SA }
+- { name: Tarabut, sector: open-banking, country: BH }
+- { name: Foodics, sector: business-software, country: SA }
+- { name: Qoyod, sector: business-software, country: SA }
+- { name: Wafeq, sector: business-software, country: SA }
+- { name: Unifonic, sector: messaging, country: SA }
+- { name: stc, sector: telecom, country: SA }
+- { name: e&, sector: telecom, country: AE }
+- { name: Emirates NBD, sector: banking, country: AE }
+- { name: Careem, sector: consumer, country: AE }
+- { name: noon, sector: consumer, country: AE }
