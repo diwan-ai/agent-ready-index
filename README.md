@@ -1,33 +1,37 @@
 <p align="center"><img src="assets/banner.jpg" alt="Agent-Ready Index: an Islamic star pattern turning into circuit lines (AI-generated image)" width="100%"></p>
 
-# The Agent-Ready Index
+<div dir="rtl">
 
-[العربية](README.ar.md)
+# مؤشر الجاهزية للوكلاء
 
-A public, monthly score of how ready the MENA region's companies and government platforms are for AI agents.
+[English](README.en.md)
 
-## Why it matters
+تقييم شهري متاح للجميع يقيس مدى جاهزية الشركات والمنصات الحكومية في منطقة الشرق الأوسط وشمال أفريقيا لوكلاء الذكاء الاصطناعي.
 
-AI agents now read documentation, call APIs and complete tasks for people. A company that agents cannot reach will lose those customers to one that they can. Today, very few of the region's banks, telcos, marketplaces, fintechs and government platforms publish anything an agent can use.
+## لماذا يهمّ ذلك؟
 
-## What we measure
+أصبح وكلاء الذكاء الاصطناعي يقرؤون الوثائق، ويستخدمون واجهات برمجة التطبيقات (API)، وينجزون المهام نيابةً عن المستخدمين. والشركة التي لا يستطيع الوكلاء الوصول إلى خدماتها ستخسر هؤلاء العملاء لصالح شركة يستطيعون التعامل معها. واليوم، لا تنشر إلا قلة من البنوك وشركات الاتصالات والأسواق الإلكترونية وشركات التقنية المالية والمنصات الحكومية في المنطقة ما يمكن للوكلاء استخدامه.
 
-Each organisation gets a score from 0 to 100, based only on public facts that anyone can check:
+## ما الذي نقيسه؟
 
-- an official MCP server;
-- public API documentation and an OpenAPI description;
-- an `llms.txt` file and documentation that agents can read;
-- a safe way for agents to sign in for a user;
-- Arabic in all of the above.
+تحصل كل جهة على درجة من 0 إلى 100، تستند فقط إلى معلومات متاحة للجميع ويمكن لأي شخص التحقق منها:
 
-The full rules are in [METHOD.md](METHOD.md).
+- وجود خادم MCP رسمي؛
+- إتاحة وثائق واجهة برمجة التطبيقات (API) وملف وصف بصيغة OpenAPI للجميع؛
+- وجود ملف `llms.txt` ووثائق يمكن للوكلاء قراءتها؛
+- توفير طريقة آمنة للوكلاء لتسجيل الدخول نيابةً عن المستخدم؛
+- دعم العربية في كل ما سبق.
 
-## Our promise
+القواعد كاملة في [METHOD.md](METHOD.md).
 
-- **Fair.** The same rules for everyone, applied by a script, with every result linked to its evidence.
-- **Open.** The method, the data and the code are public.
-- **Helpful.** Every organisation gets a clear list of steps to raise its score. We will gladly re-score anyone who improves.
+## ما نلتزم به
 
-## Status
+- **الإنصاف.** قواعد موحّدة للجميع، يطبّقها برنامج نصي، مع ربط كل نتيجة بدليلها.
+- **الشفافية.** المنهجية والبيانات والشيفرة البرمجية متاحة للجميع.
+- **الفائدة.** تحصل كل جهة على خطوات واضحة لرفع درجتها. ويسعدنا إعادة تقييم أي جهة تُجري تحسينات.
 
-The first scan is in preparation. The list of organisations is in [data/targets.yaml](data/targets.yaml). Suggest an organisation by opening an issue.
+## الوضع الحالي
+
+نعمل على التحضير للفحص الأول. قائمة الجهات موجودة في [data/targets.yaml](data/targets.yaml). لاقتراح جهة، افتح تذكرة.
+
+</div>

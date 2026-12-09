@@ -1,0 +1,33 @@
+<p align="center"><img src="assets/banner.jpg" alt="Agent-Ready Index: an Islamic star pattern turning into circuit lines (AI-generated image)" width="100%"></p>
+
+# The Agent-Ready Index
+
+[العربية](README.md)
+
+A public, monthly score of how ready the MENA region's companies and government platforms are for AI agents.
+
+## Why it matters
+
+AI agents now read documentation, call APIs and complete tasks for people. A company that agents cannot reach will lose those customers to one that they can. Today, very few of the region's banks, telcos, marketplaces, fintechs and government platforms publish anything an agent can use.
+
+## What we measure
+
+Each organisation gets a score from 0 to 100, based only on public facts that anyone can check:
+
+- an official MCP server;
+- public API documentation and an OpenAPI description;
+- an `llms.txt` file and documentation that agents can read;
+- a safe way for agents to sign in for a user;
+- Arabic in all of the above.
+
+The full rules are in [METHOD.en.md](METHOD.en.md).
+
+## Our promise
+
+- **Fair.** The same rules for everyone, applied by a script, with every result linked to its evidence.
+- **Open.** The method, the data and the code are public.
+- **Helpful.** Every organisation gets a clear list of steps to raise its score. We will gladly re-score anyone who improves.
+
+## Status
+
+The first scan is in preparation. The list of organisations is in [data/targets.yaml](data/targets.yaml). Suggest an organisation by opening an issue.

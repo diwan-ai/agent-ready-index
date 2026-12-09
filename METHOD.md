@@ -1,28 +1,32 @@
-# Scoring method (draft v0.1)
+<div dir="rtl">
 
-[العربية](METHOD.ar.md)
+# طريقة احتساب النقاط (مسودة v0.1)
 
-Every score comes from public evidence. A script checks each item, and every point links to the page that proves it.
+[English](METHOD.en.md)
 
-| Item | Points | How we check |
+نحتسب كل نقطة بناءً على دليل متاح للجميع. يفحص برنامج كل بند، وترتبط كل نقطة بالصفحة التي تثبت استحقاقها.
+
+| البند | النقاط | طريقة التحقق |
 |---|---|---|
-| Official MCP server | 30 | Listed in the official MCP Registry under the organisation's own domain, or documented on its own website. |
-| Public API documentation | 15 | A public developer portal with real endpoints. |
-| OpenAPI description | 15 | A public OpenAPI or similar machine-readable description of the API. |
-| llms.txt | 10 | A valid `llms.txt` file at the root of the main website or developer portal. |
-| Agent-readable documentation | 10 | Documentation pages that load without a browser and are not blocked for AI agents. |
-| Safe agent sign-in | 10 | OAuth or a similar flow that lets an agent act for a user with limited rights. |
-| Arabic | 10 | Arabic documentation, or Arabic support in the API or MCP server. |
+| خادم MCP رسمي | 30 | مُدرج في سجل MCP الرسمي تحت نطاق المؤسسة نفسها، أو موثّق على موقعها. |
+| توثيق متاح للجميع لواجهة برمجة التطبيقات (API) | 15 | بوابة مطوّرين متاحة للجميع تضم نقاط اتصال فعلية. |
+| وصف OpenAPI | 15 | وصف متاح للجميع لواجهة برمجة التطبيقات (API) بصيغة OpenAPI أو صيغة مشابهة قابلة للقراءة آليًا. |
+| llms.txt | 10 | ملف `llms.txt` صالح في المسار الجذري للموقع الرئيسي أو بوابة المطوّرين. |
+| توثيق يمكن للوكلاء قراءته | 10 | صفحات توثيق يمكن تحميلها دون متصفح، ولا تحظر وصول وكلاء الذكاء الاصطناعي إليها. |
+| تسجيل دخول آمن للوكلاء | 10 | آلية OAuth أو آلية مشابهة تتيح للوكيل العمل نيابةً عن المستخدم بصلاحيات محدودة. |
+| العربية | 10 | توثيق بالعربية، أو دعم للعربية في واجهة برمجة التطبيقات (API) أو خادم MCP. |
 
-## Grades
+## مستويات الجاهزية
 
-- 80 to 100: Agent-ready
-- 50 to 79: On the way
-- 20 to 49: Early
-- 0 to 19: Not yet
+- من 80 إلى 100: جاهز للوكلاء
+- من 50 إلى 79: في طريقه للجاهزية
+- من 20 إلى 49: في مرحلة مبكرة
+- من 0 إلى 19: غير جاهز بعد
 
-## Rules
+## القواعد
 
-- We only use public facts. We never test private systems or break any terms of use.
-- Each organisation can send us corrections before and after each scan.
-- The method will change in the open, and every change is versioned.
+- نعتمد فقط على حقائق متاحة للجميع. لا نختبر أنظمة خاصة ولا نخالف أي شروط استخدام.
+- يمكن لكل مؤسسة إرسال تصحيحاتها إلينا قبل كل فحص وبعده.
+- سنطوّر طريقة التقييم علنًا، ونوثّق كل تغيير برقم إصدار.
+
+</div>
