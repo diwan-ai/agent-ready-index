@@ -1,0 +1,46 @@
+# Monthly scan. It runs the scanner and opens a pull request with the new results.
+# It never commits to main: a person reviews the pull request first.
+name: scan
+on:
+  schedule:
+    - cron: "0 6 1 * *" # 06:00 UTC on the 1st of each month
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Run the scanner
+        run: node scripts/scan.mjs
+      - id: month
+        run: echo "name=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Open a pull request with the results
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: scan/${{ steps.month.outputs.name }}
+          commit-message: "Scan ${{ steps.month.outputs.name }}"
+          title: "Scan ${{ steps.month.outputs.name }}"
+          body: |
+            The monthly scan ran. Please check the results before you merge.
+
+            - Raw data: `data/scans/${{ steps.month.outputs.name }}.json`
+            - Scores: `SCORES.md` and `SCORES.en.md`
+
+            Open a few evidence links and check that each one shows what its point claims.
+          add-paths: |
+            data/scans/*.json
+            SCORES.md
+            SCORES.en.md
+          delete-branch: true

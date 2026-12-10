@@ -1,22 +1,115 @@
 # Organisations for the first scan. Fill `website` from the organisation's own site before scanning.
 # Do not guess a website or a score. Every score must link to public evidence (see METHOD.md).
-- { name: Salla, sector: e-commerce, country: SA }
-- { name: Zid, sector: e-commerce, country: SA }
-- { name: Tamara, sector: fintech, country: SA }
-- { name: Tabby, sector: fintech, country: AE }
-- { name: Moyasar, sector: payments, country: SA }
-- { name: HyperPay, sector: payments, country: SA }
-- { name: Tap Payments, sector: payments, country: KW }
-- { name: Paymob, sector: payments, country: EG }
-- { name: Fawry, sector: payments, country: EG }
-- { name: Lean Technologies, sector: open-banking, country: SA }
-- { name: Tarabut, sector: open-banking, country: BH }
-- { name: Foodics, sector: business-software, country: SA }
-- { name: Qoyod, sector: business-software, country: SA }
-- { name: Wafeq, sector: business-software, country: SA }
-- { name: Unifonic, sector: messaging, country: SA }
-- { name: stc, sector: telecom, country: SA }
-- { name: e&, sector: telecom, country: AE }
-- { name: Emirates NBD, sector: banking, country: AE }
-- { name: Careem, sector: consumer, country: AE }
-- { name: noon, sector: consumer, country: AE }
+#
+# Fields:
+#   website           the main website. We checked on 2026-12-10 that it loads and is the real organisation.
+#   developer_portal  the developer docs. Only set when the main website links to it, or it is on the
+#                     organisation's own domain. Left out when we did not find one.
+#   portal_vendor_host: true   the portal is hosted on a vendor's domain. Then only the exact portal host
+#                     counts as the organisation's, not the whole vendor domain.
+#   note / note_ar    why an organisation is not scanned, or a short fact about the scan (English / Arabic).
+- name: Salla
+  sector: e-commerce
+  country: SA
+  website: https://salla.com/          # salla.sa redirects here
+  developer_portal: https://docs.salla.dev/   # linked from salla.com
+- name: Zid
+  sector: e-commerce
+  country: SA
+  website: https://zid.sa/
+  developer_portal: https://docs.zid.sa/      # on zid.sa
+- name: Tamara
+  sector: fintech
+  country: SA
+  website: https://tamara.co/
+  developer_portal: https://docs.tamara.co/   # linked from tamara.co
+- name: Tabby
+  sector: fintech
+  country: AE
+  website: https://tabby.ai/
+  developer_portal: https://docs.tabby.ai/    # linked from tabby.ai
+- name: Moyasar
+  sector: payments
+  country: SA
+  website: https://moyasar.com/
+  developer_portal: https://docs.moyasar.com/ # on moyasar.com, links back to it
+- name: HyperPay
+  sector: payments
+  country: SA
+  website: https://www.hyperpay.com/
+  developer_portal: https://hyperpay.docs.oppwa.com/   # linked from hyperpay.com/integration-guide
+  portal_vendor_host: true
+- name: Tap Payments
+  sector: payments
+  country: KW
+  website: https://www.tap.company/
+  developer_portal: https://developers.tap.company/    # linked from tap.company
+- name: Paymob
+  sector: payments
+  country: EG
+  website: https://paymob.com/
+  developer_portal: https://developers.paymob.com/paymob-docs/getting-started/overview   # linked from paymob.com
+- name: Fawry
+  sector: payments
+  country: EG
+  website: https://www.fawry.com/
+  note: No developer portal link found on fawry.com.
+  note_ar: لم نجد رابطًا لبوابة المطوّرين على fawry.com.
+- name: Lean Technologies
+  sector: open-banking
+  country: SA
+  website: https://leantech.me/
+  developer_portal: https://docs.leantech.me/          # linked from leantech.me
+- name: Tarabut
+  sector: open-banking
+  country: BH
+  website: https://tarabut.com/
+  developer_portal: https://docs.tarabut.com/          # on tarabut.com
+- name: Foodics
+  sector: business-software
+  country: SA
+  website: https://www.foodics.com/
+  developer_portal: https://developers.foodics.com/    # on foodics.com
+- name: Qoyod
+  sector: business-software
+  country: SA
+  website: https://www.qoyod.com/
+  developer_portal: https://apidoc.qoyod.com/          # api.qoyod.com redirects here
+- name: Wafeq
+  sector: business-software
+  country: SA
+  website: https://www.wafeq.com/
+  developer_portal: https://docs.wafeq.com/            # linked from wafeq.com
+- name: Unifonic
+  sector: messaging
+  country: SA
+  website: https://www.unifonic.com/
+  developer_portal: https://docs.unifonic.com/         # linked from unifonic.com
+- name: stc
+  sector: telecom
+  country: SA
+  website: https://www.stc.com.sa/
+  note: No developer portal link found on stc.com.sa.
+  note_ar: لم نجد رابطًا لبوابة المطوّرين على stc.com.sa.
+- name: e&
+  sector: telecom
+  country: AE
+  website: https://www.eand.com/
+  note: No developer portal link found on eand.com.
+  note_ar: لم نجد رابطًا لبوابة المطوّرين على eand.com.
+- name: Emirates NBD
+  sector: banking
+  country: AE
+  note: Not scanned. The website (emiratesnbd.com) shows a Cloudflare bot check to automated clients, so we could not load it to confirm the website and find a developer portal.
+  note_ar: لم تُفحص. يعرض موقع emiratesnbd.com فحص Cloudflare للبرامج الآلية، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.
+- name: Careem
+  sector: consumer
+  country: AE
+  website: https://www.careem.com/
+  note: No developer portal link found on careem.com.
+  note_ar: لم نجد رابطًا لبوابة المطوّرين على careem.com.
+- name: noon
+  sector: consumer
+  country: AE
+  note: Not scanned. The website (noon.com) did not answer automated clients (timeout), so we could not load it to confirm the website and find a developer portal.
+  note_ar: لم تُفحص. لم يستجب موقع noon.com للبرامج الآلية (انتهت المهلة)، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.

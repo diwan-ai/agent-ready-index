@@ -1,0 +1,16 @@
+{
+  "name": "agent-ready-index",
+  "private": true,
+  "type": "module",
+  "description": "A public, monthly score of how ready MENA organisations are for AI agents.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scan": "node scripts/scan.mjs",
+    "render": "node scripts/scan.mjs --render-only",
+    "test": "node --test --test-timeout=20000 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
