@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { parseRobots, robotsAllows, looksBlocked, createClient } from "../scripts/lib/http.mjs";
 import {
   scanOrg, levelFor, findEndpoint, registrableDomain, registryMatch, isOpenApi, reverseDomain, REGISTRY,
-  classifyMcp, arabicSupport, METHOD_VERSION,
+  classifyMcp, arabicSupport, METHOD_VERSION, githubSpecRaw,
 } from "../scripts/lib/score.mjs";
 import { renderEn, renderAr } from "../scripts/lib/render.mjs";
 
@@ -375,4 +375,81 @@ test("Arabic support: a minified \"language\":\"ar\" pair is page data, not docs
 test("MCP: menu words next to a docs MCP do not make it a product MCP", () => {
   const page = "Use Lean docs with AI and MCP Getting Started Creating a Payment Destination Working with Payment Sources Connect your AI tool. The Model Context Protocol (MCP) lets AI tools access external sources. Lean's documentation MCP gives your tool a way to retrieve documentation.";
   assert.equal(classifyMcp(page).kind, "docs");
+});
+
+// --- follow-ups: specs on GitHub linked from the portal, and llms-full.txt ---
+
+const ghBlob = "https://github.com/acme-dev/api-collections/blob/main/Refund%20APIs.postman_collection.json";
+const ghRaw = "https://raw.githubusercontent.com/acme-dev/api-collections/main/Refund%20APIs.postman_collection.json";
+const postman = { text: JSON.stringify({ info: { name: "Refund", schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" }, item: [{ name: "Refund" }] }), contentType: "text/plain" };
+
+test("GitHub spec links: blob links become raw links; other files do not count", () => {
+  assert.equal(githubSpecRaw(ghBlob), ghRaw);
+  assert.equal(githubSpecRaw("https://raw.githubusercontent.com/a/b/main/openapi.yaml"), "https://raw.githubusercontent.com/a/b/main/openapi.yaml");
+  assert.equal(githubSpecRaw("https://github.com/acme-dev/sdk/blob/main/README.md"), null);
+  assert.equal(githubSpecRaw("https://github.com/acme-dev/api-collections"), null);
+});
+
+test("OpenAPI: a Postman collection on GitHub counts when the portal's own docs page links it", async () => {
+  // Like Paymob: the portal lives under a folder and links its llms.txt; an llms.txt line points to a page with the link.
+  const t = { ...target, developer_portal: "https://docs.acme.sa/acme-docs/overview" };
+  const pages = basePages({
+    "https://docs.acme.sa/acme-docs/overview": { text: `<html><body><a href="/acme-docs/llms.txt">llms</a><p>${longText}</p></body></html>` },
+    "https://docs.acme.sa/acme-docs/llms.txt": { text: "Acme-docs\n\n- [Refund](https://docs.acme.sa/acme-docs/refund.md): Download the Postman Collection from this link.\n", contentType: "text/plain" },
+    "https://docs.acme.sa/acme-docs/refund.md": { text: `# Refund\n\n<p>Download the Postman Collection from this <a href="${ghBlob}">link</a>.</p>`, contentType: "text/markdown" },
+    [ghRaw]: postman,
+  });
+  const r = await scanOrg(t, fakeClient(pages));
+  const oa = r.items.find((i) => i.id === "openapi");
+  assert.equal(oa.points, 15);
+  assert.equal(oa.evidence, ghBlob);
+  assert.match(oa.note, /Postman collection file on GitHub/);
+  assert.match(oa.note, /docs\.acme\.sa\/acme-docs\/refund\.md/);
+  // That llms.txt has no "# title", so it gives no llms.txt points (like Paymob's), but its page list is still read.
+  assert.equal(r.items.find((i) => i.id === "llms_txt").points, 0);
+});
+
+test("OpenAPI: a GitHub spec linked only from another site (not the portal) does not count", async () => {
+  const pages = basePages({
+    "https://acme.sa/llms.txt": { text: `# Acme\n\n- [Collection](${ghBlob}): Postman collection.\n`, contentType: "text/plain" },
+    [ghRaw]: postman,
+  });
+  const c = fakeClient(pages);
+  const r = await scanOrg(target, c);
+  assert.equal(r.items.find((i) => i.id === "openapi").points, 0);
+  assert.ok(!c.seen.includes(ghRaw));
+});
+
+test("Arabic: llms-full.txt next to the portal's llms.txt can show Arabic support (5 points)", async () => {
+  const pages = basePages({
+    "https://docs.acme.sa/llms.txt": { text: "# Acme\n\n- [Checkout](https://docs.acme.sa/checkout.md): Create a session.\n", contentType: "text/plain" },
+    "https://docs.acme.sa/llms-full.txt": { text: "# Acme\n\n## Locale\n\nAcme supports the English and Arabic languages. Send \"lang\": \"ar\".\n", contentType: "text/plain" },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  const ar = r.items.find((i) => i.id === "arabic");
+  assert.equal(ar.points, 5);
+  assert.equal(ar.kind, "arabic-support");
+  assert.equal(ar.evidence, "https://docs.acme.sa/llms-full.txt");
+  assert.match(ar.note, /llms-full\.txt/);
+});
+
+test("Arabic: llms-full.txt is read only on the portal's host, never the marketing website", async () => {
+  const pages = basePages({
+    "https://acme.sa/llms.txt": { text: "# Acme\n\n- [Full](https://acme.sa/llms-full.txt): everything.\n", contentType: "text/plain" },
+    "https://acme.sa/llms-full.txt": { text: "# Acme\n\nOur app supports English and Arabic.\n", contentType: "text/plain" },
+  });
+  const c = fakeClient(pages);
+  const r = await scanOrg(target, c);
+  assert.equal(r.items.find((i) => i.id === "arabic").points, 0);
+  assert.ok(!c.seen.includes("https://acme.sa/llms-full.txt"));
+});
+
+test("llms.txt at the root of the portal's folder counts when the portal page links it", async () => {
+  const t = { ...target, developer_portal: "https://docs.acme.sa/acme-docs/overview" };
+  const pages = basePages({
+    "https://docs.acme.sa/acme-docs/overview": { text: `<html><body><a href="/acme-docs/llms.txt">llms</a><p>${longText}</p></body></html>` },
+    "https://docs.acme.sa/acme-docs/llms.txt": { text: "# Acme docs\n\n- [Intro](https://docs.acme.sa/acme-docs/intro.md): Start here.\n", contentType: "text/plain" },
+  });
+  const r = await scanOrg(t, fakeClient(pages));
+  assert.equal(r.items.find((i) => i.id === "llms_txt").evidence, "https://docs.acme.sa/acme-docs/llms.txt");
 });

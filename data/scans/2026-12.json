@@ -246,7 +246,7 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 60,
+      "score": 65,
       "level": {
         "id": "on-the-way",
         "en": "On the way",
@@ -305,13 +305,14 @@
         {
           "id": "arabic",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://docs.tabby.ai/ar/marketing/toolkit), but it is not developer docs.",
-          "status": "fail"
+          "points": 5,
+          "evidence": "https://docs.tabby.ai/llms-full.txt",
+          "note": "No Arabic developer docs, but the docs (llms-full.txt) show the API supports Arabic (\"supports English and Arabic\").",
+          "status": "partial",
+          "kind": "arabic-support"
         }
       ],
-      "requests": 22
+      "requests": 23
     },
     {
       "name": "Moyasar",
@@ -552,11 +553,11 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 65,
+      "score": 80,
       "level": {
-        "id": "on-the-way",
-        "en": "On the way",
-        "ar": "في طريقه للجاهزية"
+        "id": "agent-ready",
+        "en": "Agent-ready",
+        "ar": "جاهز للوكلاء"
       },
       "items": [
         {
@@ -580,17 +581,17 @@
         {
           "id": "openapi",
           "max": 15,
-          "points": 0,
-          "evidence": null,
-          "note": "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.",
-          "status": "fail"
+          "points": 15,
+          "evidence": "https://github.com/PaymobAccept/API-Postman-Collections/blob/main/Intention%20APIs.postman_collection.json",
+          "note": "Postman collection file on GitHub, public and machine-readable. The organisation's own docs page links it: https://developers.paymob.com/paymob-docs/intention-apis/overview.md",
+          "status": "pass"
         },
         {
           "id": "llms_txt",
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No valid llms.txt at https://paymob.com/llms.txt, https://developers.paymob.com/llms.txt.",
+          "note": "No valid llms.txt at https://paymob.com/llms.txt, https://developers.paymob.com/llms.txt, https://developers.paymob.com/paymob-docs/llms.txt.",
           "status": "fail"
         },
         {
@@ -618,7 +619,7 @@
           "status": "fail"
         }
       ],
-      "requests": 20,
+      "requests": 24,
       "rendered_pages": 1
     },
     {

@@ -166,6 +166,10 @@ export async function gather(get, target) {
     const url = origin + "/llms.txt";
     ctx.llms.push({ url, res: await get(url, { accept: "text/plain,text/markdown,*/*;q=0.1" }) });
   }
+  // A portal that lives under a folder (for example /paymob-docs/) can have its llms.txt at that folder's root.
+  // We read it only when the portal page links it.
+  const sub = portalLlmsLink(ctx.portal, target.developer_portal);
+  if (sub && !ctx.llms.some((l) => l.url === sub)) ctx.llms.push({ url: sub, res: await get(sub, { accept: "text/plain,text/markdown,*/*;q=0.1" }) });
 
   // Docs pages: the portal page, plus up to 2 "hub" pages it links to on the same host.
   if (ctx.portal && ctx.portal.ok && !ctx.portal.blocked) {
@@ -181,6 +185,16 @@ export async function gather(get, target) {
     }
   }
   return ctx;
+}
+
+// The llms.txt link on the portal page at the root of the portal's first folder: https://host/<folder>/llms.txt.
+export function portalLlmsLink(portal, portalUrl) {
+  if (!portal || !portal.ok || portal.blocked || !portalUrl) return null;
+  const base = portal.finalUrl || portalUrl;
+  const folder = new URL(portalUrl).pathname.split("/").filter(Boolean)[0];
+  if (!folder) return null;
+  const want = `/${folder}/llms.txt`;
+  return extractLinks(portal.text, base).find((l) => hostOf(l) === hostOf(base) && new URL(l).pathname === want) || null;
 }
 
 function validLlms(r) {
@@ -405,7 +419,63 @@ export async function checkOpenApi(get, ctx) {
     const kind = isOpenApi(r);
     if (kind) return item("openapi", 15, url, `${kind} file, public and machine-readable.`);
   }
+  // A spec file on GitHub that the organisation's own docs pages link to (for example a Postman collection).
+  const gh = await portalLinkedSpec(get, ctx);
+  if (gh) return item("openapi", 15, gh.link, `${gh.kind} file on GitHub, public and machine-readable. The organisation's own docs page links it: ${gh.from}`);
   return item("openapi", 0, null, "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.");
+}
+
+// A link to an OpenAPI, Swagger or Postman file on GitHub. Returns the raw file URL, or null.
+// github.com/<owner>/<repo>/blob/<ref>/<path> becomes raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>.
+export function githubSpecRaw(link) {
+  let u;
+  try { u = new URL(link); } catch { return null; }
+  const file = decodeURIComponent(u.pathname.split("/").pop() || "");
+  if (!/\.(json|ya?ml)$/i.test(file) || !/(openapi|swagger|postman)/i.test(file)) return null;
+  if (u.host === "raw.githubusercontent.com") return u.href;
+  const m = u.host === "github.com" && u.pathname.match(/^\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/);
+  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}` : null;
+}
+
+// A plain-text file that loaded (an llms.txt without a "# title" is not valid for points, but its page list is still useful).
+const readableText = (r) => !!r && r.ok && !r.blocked && !isHtml(r) && String(r.text).trim() !== "";
+
+// Look for GitHub spec links ONLY on pages of the developer portal (its own host).
+// First the docs pages and llms.txt already read; then up to 2 portal pages whose llms.txt line talks about
+// a Postman collection or an OpenAPI file. Then open up to 2 such files.
+export async function portalLinkedSpec(get, ctx) {
+  const host = hostOf(ctx.portal.finalUrl || ctx.target.developer_portal);
+  const onPortal = (url) => hostOf(url) === host;
+  const found = [];
+  const collect = (text, url) => {
+    for (const l of extractLinks(text, url)) {
+      const raw = githubSpecRaw(l);
+      if (raw && !found.some((f) => f.raw === raw)) found.push({ link: l, raw, from: url });
+    }
+  };
+  const read = [...ctx.pages.map((p) => ({ url: p.url, text: p.res.text })), ...ctx.llms.filter((l) => readableText(l.res)).map((l) => ({ url: l.url, text: l.res.text }))].filter((s) => onPortal(s.url));
+  for (const s of read) collect(s.text, s.url);
+  if (!found.length) {
+    const pages = [];
+    for (const s of read) {
+      if (isHtml({ text: s.text })) continue;
+      for (const line of String(s.text).split(/\r?\n/)) {
+        const m = line.match(/\]\((https?:\/\/[^)\s]+)\)/);
+        if (m && onPortal(m[1]) && /(postman|openapi|swagger)/i.test(line)) pages.push({ url: m[1], rank: /download|\.json|\.ya?ml/i.test(line) ? 1 : 0 });
+      }
+    }
+    pages.sort((a, b) => b.rank - a.rank);
+    for (const p of [...new Map(pages.map((x) => [x.url, x])).values()].slice(0, 2)) {
+      const r = await get(p.url);
+      if (r.ok && !r.blocked) collect(r.text, p.url);
+      if (found.length) break;
+    }
+  }
+  for (const f of found.slice(0, 2)) {
+    const kind = isOpenApi(await get(f.raw, { accept: "application/json,application/yaml,text/plain,*/*;q=0.1" }));
+    if (kind) return { ...f, kind };
+  }
+  return null;
 }
 
 export async function checkLlmsTxt(get, ctx) {
@@ -489,6 +559,20 @@ export const arabicSupport = (text) => {
   return m ? m[0].replace(/\s+/g, " ").slice(0, 80) : null;
 };
 
+// Where to find the portal's llms-full.txt (only on the portal's host).
+// 1. A link in a valid llms.txt or in the portal page. 2. Next to the portal's valid llms.txt.
+export function llmsFullUrl(ctx, host) {
+  const isFull = (l) => hostOf(l) === host && /\/llms-full\.txt$/i.test(new URL(l).pathname);
+  const sources = ctx.llms.filter((l) => validLlms(l.res)).map((l) => ({ url: l.url, text: l.res.text }));
+  if (ctx.portal && ctx.portal.ok) sources.push({ url: ctx.portal.finalUrl || ctx.target.developer_portal, text: ctx.portal.text });
+  for (const s of sources) {
+    const l = extractLinks(s.text, s.url).find(isFull);
+    if (l) return l;
+  }
+  const own = ctx.llms.find((l) => hostOf(l.url) === host && validLlms(l.res));
+  return own ? own.url.replace(/llms\.txt$/, "llms-full.txt") : null;
+}
+
 export async function checkArabic(get, ctx) {
   if (!ctx.target.developer_portal) return item("arabic", 0, null, "No public developer portal found, so no Arabic developer docs to check.");
   if (!ctx.portal.ok || ctx.portal.blocked) return item("arabic", 0, null, `Developer portal: ${blockedNote(ctx.portal)}.`, "blocked");
@@ -545,6 +629,14 @@ export async function checkArabic(get, ctx) {
     const r = await get(h.url);
     const why = r.ok && !r.blocked ? arabicSupport(plain({ text: r.text })) : null;
     if (why) return item("arabic", 5, h.url, `No Arabic developer docs, but the docs show the API supports Arabic ("${why}").`, null, "arabic-support");
+  }
+  // The portal's llms-full.txt (all docs pages in one text file): linked from llms.txt or the portal page,
+  // or next to the portal's llms.txt (the usual place). One request.
+  const full = llmsFullUrl(ctx, host);
+  if (full) {
+    const r = await get(full, { accept: "text/plain,text/markdown,*/*;q=0.1" });
+    const why = validLlms(r) ? arabicSupport(r.text) : null;
+    if (why) return item("arabic", 5, full, `No Arabic developer docs, but the docs (llms-full.txt) show the API supports Arabic ("${why}").`, null, "arabic-support");
   }
   const extra = arMarketing ? ` An Arabic page exists (${arMarketing}), but it is not developer docs.` : "";
   return item("arabic", 0, null, `No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.${extra}`);

@@ -23,11 +23,11 @@ The list is in A to Z order.
 | [Lean Technologies](#org-lean-technologies) | open-banking | SA | 45 | Early | Scanned |
 | [Moyasar](#org-moyasar) | payments | SA | 55 | On the way | Scanned |
 | [noon](#org-noon) | consumer | AE | — | — | Not scanned |
-| [Paymob](#org-paymob) | payments | EG | 65 | On the way | Scanned |
+| [Paymob](#org-paymob) | payments | EG | 80 | Agent-ready | Scanned |
 | [Qoyod](#org-qoyod) | business-software | SA | 15 | Not yet | Scanned, partly blocked |
 | [Salla](#org-salla) | e-commerce | SA | 80 | Agent-ready | Scanned |
 | [stc](#org-stc) | telecom | SA | 0 | Not yet | Scanned |
-| [Tabby](#org-tabby) | fintech | AE | 60 | On the way | Scanned |
+| [Tabby](#org-tabby) | fintech | AE | 65 | On the way | Scanned |
 | [Tamara](#org-tamara) | fintech | SA | 35 | Early | Scanned |
 | [Tap Payments](#org-tap-payments) | payments | KW | 35 | Early | Scanned |
 | [Tarabut](#org-tarabut) | open-banking | BH | 45 | Early | Scanned |
@@ -254,21 +254,20 @@ Not scanned. The website (noon.com) closes the connection for automated clients 
 
 ### Paymob
 
-Score: **65 / 100** (On the way). Website: https://paymob.com/. Developer portal: https://developers.paymob.com/paymob-docs/getting-started/overview.
+Score: **80 / 100** (Agent-ready). Website: https://paymob.com/. Developer portal: https://developers.paymob.com/paymob-docs/getting-started/overview.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
 | Official MCP server | 30 / 30 | [evidence](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | MCP server documented on the organisation's own developer site. It acts on account data (the page says "manage Paymob payments"), so it gets the full 30 points. |
 | Public API documentation | 15 / 15 | [evidence](https://developers.paymob.com/api-runner/paymob-solutions-s-a-e/paymob-docs) | The docs need JavaScript. The page's own data lists real endpoints (for example "https://accept.paymob.com/api/acceptance/post_pay"). |
-| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
-| llms.txt | 0 / 10 | — | No valid llms.txt at https://paymob.com/llms.txt, https://developers.paymob.com/llms.txt. |
+| OpenAPI description | 15 / 15 | [evidence](https://github.com/PaymobAccept/API-Postman-Collections/blob/main/Intention%20APIs.postman_collection.json) | Postman collection file on GitHub, public and machine-readable. The organisation's own docs page links it: https://developers.paymob.com/paymob-docs/intention-apis/overview.md |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://paymob.com/llms.txt, https://developers.paymob.com/llms.txt, https://developers.paymob.com/paymob-docs/llms.txt. |
 | Agent-readable documentation | 10 / 10 | [evidence](https://developers.paymob.com/paymob-docs/getting-started/overview) | Docs load without a browser (6659 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 10 / 10 | [evidence](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | The MCP server page documents OAuth sign-in. |
 | Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
@@ -353,7 +352,7 @@ How to improve:
 
 ### Tabby
 
-Score: **60 / 100** (On the way). Website: https://tabby.ai/. Developer portal: https://docs.tabby.ai/.
+Score: **65 / 100** (On the way). Website: https://tabby.ai/. Developer portal: https://docs.tabby.ai/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
@@ -363,13 +362,13 @@ Score: **60 / 100** (On the way). Website: https://tabby.ai/. Developer portal: 
 | llms.txt | 10 / 10 | [evidence](https://docs.tabby.ai/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.tabby.ai/) | Docs load without a browser (51280 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://docs.tabby.ai/ar/marketing/toolkit), but it is not developer docs. |
+| Arabic | 5 / 10 | [evidence](https://docs.tabby.ai/llms-full.txt) | No Arabic developer docs, but the docs (llms-full.txt) show the API supports Arabic ("supports English and Arabic"). |
 
 How to improve:
 
 - Your MCP server only serves the docs. Offer an MCP server that acts on account data (for example orders, payments or invoices) with safe sign-in, to get the full 30 points.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+- Your docs show the API supports Arabic. Add Arabic developer docs to get the full 10 points.
 
 <a id="org-tamara"></a>
 

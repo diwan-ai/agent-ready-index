@@ -25,11 +25,11 @@
 | [Lean Technologies](#org-lean-technologies) | open-banking | SA | 45 | في مرحلة مبكرة | تم الفحص |
 | [Moyasar](#org-moyasar) | payments | SA | 55 | في طريقه للجاهزية | تم الفحص |
 | [noon](#org-noon) | consumer | AE | — | — | لم تُفحص |
-| [Paymob](#org-paymob) | payments | EG | 65 | في طريقه للجاهزية | تم الفحص |
+| [Paymob](#org-paymob) | payments | EG | 80 | جاهز للوكلاء | تم الفحص |
 | [Qoyod](#org-qoyod) | business-software | SA | 15 | غير جاهز بعد | تم الفحص، مع حجب جزئي |
 | [Salla](#org-salla) | e-commerce | SA | 80 | جاهز للوكلاء | تم الفحص |
 | [stc](#org-stc) | telecom | SA | 0 | غير جاهز بعد | تم الفحص |
-| [Tabby](#org-tabby) | fintech | AE | 60 | في طريقه للجاهزية | تم الفحص |
+| [Tabby](#org-tabby) | fintech | AE | 65 | في طريقه للجاهزية | تم الفحص |
 | [Tamara](#org-tamara) | fintech | SA | 35 | في مرحلة مبكرة | تم الفحص |
 | [Tap Payments](#org-tap-payments) | payments | KW | 35 | في مرحلة مبكرة | تم الفحص |
 | [Tarabut](#org-tarabut) | open-banking | BH | 45 | في مرحلة مبكرة | تم الفحص |
@@ -256,13 +256,13 @@
 
 ### Paymob
 
-الدرجة: **65 / 100** (في طريقه للجاهزية). الموقع: https://paymob.com/. بوابة المطوّرين: https://developers.paymob.com/paymob-docs/getting-started/overview.
+الدرجة: **80 / 100** (جاهز للوكلاء). الموقع: https://paymob.com/. بوابة المطوّرين: https://developers.paymob.com/paymob-docs/getting-started/overview.
 
 | البند | النقاط | الدليل | ملاحظة |
 |---|---|---|---|
 | خادم MCP رسمي | 30 / 30 | [الدليل](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | خادم MCP رسمي يتعامل مع بيانات الحساب، مُدرَج في سجلّ MCP الرسمي أو موثّق على موقع المؤسسة: 30 نقطة كاملة. |
 | توثيق متاح للجميع لواجهة API | 15 / 15 | [الدليل](https://developers.paymob.com/api-runner/paymob-solutions-s-a-e/paymob-docs) | يتطلب التوثيق JavaScript. تتضمن البيانات المضمّنة في الصفحة نقاط اتصال فعلية. |
-| وصف OpenAPI | 0 / 15 | — | لم نجد ملف OpenAPI (أو Postman) عامًا. |
+| وصف OpenAPI | 15 / 15 | [الدليل](https://github.com/PaymobAccept/API-Postman-Collections/blob/main/Intention%20APIs.postman_collection.json) | ملف وصف عام قابل للقراءة آليًا. |
 | llms.txt | 0 / 10 | — | لم نجد ملف llms.txt صالحًا في المسار الجذري. |
 | توثيق يمكن للوكلاء قراءته | 10 / 10 | [الدليل](https://developers.paymob.com/paymob-docs/getting-started/overview) | التوثيق يُقرأ دون متصفح، وrobots.txt لا يحظر وكلاء الذكاء الاصطناعي. |
 | تسجيل دخول آمن للوكلاء | 10 / 10 | [الدليل](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | يوجد OAuth موثّق يتيح صلاحيات محدودة. |
@@ -270,7 +270,6 @@
 
 كيف ترفع درجتك:
 
-- انشر ملف OpenAPI على رابط عام، وضع رابطه في صفحات التوثيق.
 - أضف ملف llms.txt في المسار الجذري لموقع التوثيق (راجع llmstxt.org).
 - أضف نسخة عربية من توثيق المطوّرين، ووضّح في التوثيق ما إذا كانت واجهة برمجة التطبيقات (API) تدعم العربية.
 
@@ -355,7 +354,7 @@
 
 ### Tabby
 
-الدرجة: **60 / 100** (في طريقه للجاهزية). الموقع: https://tabby.ai/. بوابة المطوّرين: https://docs.tabby.ai/.
+الدرجة: **65 / 100** (في طريقه للجاهزية). الموقع: https://tabby.ai/. بوابة المطوّرين: https://docs.tabby.ai/.
 
 | البند | النقاط | الدليل | ملاحظة |
 |---|---|---|---|
@@ -365,13 +364,13 @@
 | llms.txt | 10 / 10 | [الدليل](https://docs.tabby.ai/llms.txt) | ملف llms.txt صالح. |
 | توثيق يمكن للوكلاء قراءته | 10 / 10 | [الدليل](https://docs.tabby.ai/) | التوثيق يُقرأ دون متصفح، وrobots.txt لا يحظر وكلاء الذكاء الاصطناعي. |
 | تسجيل دخول آمن للوكلاء | 0 / 10 | — | لم نجد بيانات OAuth عامة، ولا وصفًا لتدفق OAuth للمستخدم في صفحات التوثيق. |
-| العربية | 0 / 10 | — | لم نجد توثيقًا للمطوّرين بالعربية، ولا يذكر التوثيق الذي قرأته أداة الفحص أن واجهة برمجة التطبيقات (API) تدعم العربية. |
+| العربية | 5 / 10 | [الدليل](https://docs.tabby.ai/llms-full.txt) | لا يتوفّر توثيق للمطوّرين بالعربية، لكن التوثيق يوضّح أن واجهة برمجة التطبيقات (API) تدعم العربية: 5 نقاط من أصل 10. |
 
 كيف ترفع درجتك:
 
 - يقتصر خادم MCP لديك على التوثيق. وفّر خادم MCP يتعامل مع بيانات الحساب، مثل الطلبات أو المدفوعات أو الفواتير، مع تسجيل دخول آمن لتحصل على 30 نقطة كاملة.
 - وفّر OAuth بصلاحيات محدودة ليعمل الوكيل نيابةً عن المستخدم، ووثّق خطوات ذلك.
-- أضف نسخة عربية من توثيق المطوّرين، ووضّح في التوثيق ما إذا كانت واجهة برمجة التطبيقات (API) تدعم العربية.
+- يوضّح توثيقك أن واجهة برمجة التطبيقات (API) تدعم العربية. أضف توثيقًا للمطوّرين بالعربية لتحصل على 10 نقاط كاملة.
 
 <a id="org-tamara"></a>
 
