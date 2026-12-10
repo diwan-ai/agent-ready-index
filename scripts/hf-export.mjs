@@ -12,6 +12,7 @@ for (const file of readdirSync("data/scans").filter((f) => f.endsWith(".json")))
       date: scan.date,
       method_version: scan.method_version,
       name: o.name,
+      kind: o.kind ?? "company",
       sector: o.sector,
       country: o.country,
       website: o.website,

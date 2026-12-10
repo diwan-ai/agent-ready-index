@@ -7,6 +7,8 @@
 #                     organisation's own domain. Left out when we did not find one.
 #   portal_vendor_host: true   the portal is hosted on a vendor's domain. Then only the exact portal host
 #                     counts as the organisation's, not the whole vendor domain.
+#   kind              company (the default) or government (a government platform: open data portal, national ID,
+#                     tax or address service). Sector ids follow the Diwan taxonomy where we can (government, telecom ...).
 #   timeout_seconds   a longer timeout for a slow site (the default is 15 seconds).
 #   note / note_ar    why an organisation is not scanned, or a short fact about the scan (English / Arabic).
 - name: Salla
@@ -117,3 +119,90 @@
   country: AE
   note: Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
   note_ar: لم يُفحص. يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية. أُعيد التحقق في 2026-12-10. لم نجد بوابة مطوّرين متاحة للجميع على نطاق استطعنا إثبات ملكيته لـ noon.
+
+# --- Added 2026-12-10: government platforms, banks and telcos with a public developer offer. ---
+# Each URL was checked live on 2026-12-10. The developer portal is on the owner's own domain.
+- name: UAE PASS
+  kind: government
+  sector: government
+  country: AE
+  website: https://www.uaepass.ae/
+  developer_portal: https://docs.uaepass.ae/          # on uaepass.ae; the national digital identity
+- name: Qatar Open Data
+  kind: government
+  sector: government
+  country: QA
+  website: https://www.data.gov.qa/
+  developer_portal: https://www.data.gov.qa/api-console/explore/v2.1/   # API console of the portal (robots.txt blocks /api/, not this page)
+- name: Bahrain Open Data
+  kind: government
+  sector: government
+  country: BH
+  website: https://www.data.gov.bh/
+  developer_portal: https://www.data.gov.bh/api-console/explore/v2.1/   # API console of the portal (robots.txt blocks /api/, not this page)
+- name: Morocco Open Data
+  kind: government
+  sector: government
+  country: MA
+  website: https://data.gov.ma/
+  developer_portal: https://data.gov.ma/fr/guide-api  # "Guide API", linked from data.gov.ma
+- name: Saudi National Address
+  kind: government
+  sector: government
+  country: SA
+  website: https://www.address.gov.sa/
+  developer_portal: https://api.address.gov.sa/       # "National Address API - Developer Portal", on address.gov.sa
+- name: Saudi MOFA Open Data
+  kind: government
+  sector: government
+  country: SA
+  website: https://www.mofa.gov.sa/
+  developer_portal: https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx   # open data API docs of the Ministry of Foreign Affairs
+  note: "The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds from our scanner (checked with curl). The scanner gives up on a connection after 10 seconds, so every page counts as blocked. AI agents with a short timeout may meet the same wall."
+  note_ar: "الموقع يستجيب، لكن ببطء: في 2026-12-10، استغرق إنشاء الاتصال وحده من أداة الفحص لدينا نحو 20 ثانية (تحققنا باستخدام curl). تتوقف الأداة عن محاولة الاتصال بعد 10 ثوانٍ، لذا تُصنّف كل صفحة على أنها محجوبة. وقد يواجه وكلاء الذكاء الاصطناعي العائق نفسه إذا كانت مهلة الانتظار لديهم قصيرة."
+- name: ZATCA
+  kind: government
+  sector: government
+  country: SA
+  website: https://zatca.gov.sa/
+  developer_portal: https://sandbox.zatca.gov.sa/     # e-invoicing (Fatoora) developer portal; ZATCA FAQ_054 names it
+  timeout_seconds: 60
+  note: The e-invoicing developer portal (sandbox.zatca.gov.sa) did not answer our scanner (connection timed out after 60 seconds, 2026-12-10). It may only answer from inside Saudi Arabia.
+  note_ar: لم تستجب بوابة مطوّري الفوترة الإلكترونية (sandbox.zatca.gov.sa) لأداة الفحص لدينا (انتهت مهلة الاتصال بعد 60 ثانية، 2026-12-10). قد تستجيب فقط للاتصالات من داخل السعودية.
+- name: Al Rajhi Bank
+  sector: banking
+  country: SA
+  website: https://www.alrajhibank.com.sa/
+  developer_portal: https://developer.alrajhibank.com.sa/open-banking/   # open banking developer portal, on alrajhibank.com.sa
+- name: Riyad Bank
+  sector: banking
+  country: SA
+  website: https://www.riyadbank.com/
+  developer_portal: https://www.riyadbank.com/riyadaccess   # "Riyad Access" API sandbox; riyadbank.com/developerportal redirects here
+  note: Riyad Access is an API sandbox for corporate clients. Developers sign up to see the API docs.
+  note_ar: Riyad Access بيئة تجريبية لواجهة برمجة التطبيقات (API) مخصّصة لعملاء الشركات. يحتاج المطوّرون إلى التسجيل للاطّلاع على وثائق الواجهة.
+- name: Arab National Bank
+  sector: banking
+  country: SA
+  website: https://www.anb.com.sa/
+  developer_portal: https://developer.anb.com.sa/     # "ANB Connect", on anb.com.sa
+- name: Mashreq
+  sector: banking
+  country: AE
+  website: https://www.mashreq.com/
+  developer_portal: https://developer.mashreq.com/    # "API Developer Portal", on mashreq.com
+- name: Gulf International Bank
+  sector: banking
+  country: BH
+  website: https://www.gib.com/
+  developer_portal: https://apibanking.gib.com/       # "GIB API Banking", linked from gib.com
+- name: Ooredoo
+  sector: telecom
+  country: QA
+  website: https://www.ooredoo.com/
+  developer_portal: https://developer.ooredoo.com/    # CAMARA, identity, OTP and payment APIs, on ooredoo.com
+- name: Zain KSA
+  sector: telecom
+  country: SA
+  website: https://sa.zain.com/
+  developer_portal: https://developer.sa.zain.com/    # on zain.com

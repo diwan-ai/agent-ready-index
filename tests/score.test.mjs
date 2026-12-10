@@ -84,6 +84,12 @@ test("robots.txt parsing", () => {
   assert.equal(robotsAllows(g2, "X", "/other"), false);
 });
 
+test("bot walls: an F5 'Request Rejected' page with HTTP 200 counts as blocked", () => {
+  const f5 = "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.</body></html>";
+  assert.equal(looksBlocked(200, {}, f5), true);
+  assert.equal(looksBlocked(200, {}, "<html><head><title>API docs</title></head><body>GET /v1/accounts</body></html>"), false);
+});
+
 test("endpoints: method + path, or an API URL on the org's own domain only", () => {
   assert.equal(findEndpoint("Call POST /v1/payments to pay.", ["acme.sa"]), "POST /v1/payments");
   assert.equal(findEndpoint("Base: https://api.acme.sa/v2/orders", ["acme.sa"]), "https://api.acme.sa/v2/orders");
@@ -180,6 +186,16 @@ test("no website means not scanned", async () => {
   assert.equal(r.status, "not-scanned");
   assert.equal(r.level, null);
   assert.equal(r.items.length, 0);
+});
+
+test("kind: company by default, government only when targets.yaml says so", async () => {
+  const c = await scanOrg({ name: "X", sector: "s", country: "AE" }, fakeClient({}));
+  assert.equal(c.kind, "company");
+  const g = await scanOrg({ name: "Y", sector: "government", country: "QA", kind: "government" }, fakeClient({}));
+  assert.equal(g.kind, "government");
+  const scan = { scan: "2026-12", date: "2026-12-10", method_version: "0.2", user_agent: "UA", orgs: [c, g] };
+  assert.match(renderEn(scan), /Government platforms: 1\./);
+  assert.match(renderAr(scan), /منصات حكومية: 1\./);
 });
 
 test("a vendor-hosted portal does not give the vendor's registry records to the org", async () => {

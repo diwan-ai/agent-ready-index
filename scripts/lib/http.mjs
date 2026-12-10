@@ -67,11 +67,13 @@ export function robotsAllows(groups, agent, path) {
 
 // --- bot-protection signs -------------------------------------------------
 
+// The text checks cover Cloudflare, DataDome, Incapsula and the F5 "Request Rejected" page
+// (F5 sends this page with HTTP 200, so the status alone does not show the block).
 export function looksBlocked(status, headers, text) {
   if ([401, 403, 429, 503].includes(status)) return true;
   if (headers && headers["cf-mitigated"]) return true;
   const head = String(text || "").slice(0, 4000);
-  return /Attention Required! \| Cloudflare|Just a moment\.\.\.|cf-chl-|captcha-delivery|Access Denied<\/h1>|Request unsuccessful\. Incapsula/i.test(head);
+  return /Attention Required! \| Cloudflare|Just a moment\.\.\.|cf-chl-|captcha-delivery|Access Denied<\/h1>|Request unsuccessful\. Incapsula|<title>Request Rejected<\/title>|The requested URL was rejected\. Please consult with your administrator/i.test(head);
 }
 
 // --- the client -----------------------------------------------------------

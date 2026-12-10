@@ -4,7 +4,7 @@
 
 Scan: **2026-12** (run on 2026-12-10). Method: [v0.2](METHOD.en.md). Raw data: [data/scans/2026-12.json](data/scans/2026-12.json).
 
-Organisations: 20. Scanned: 19 (3 of them partly blocked). Blocked: 0. Not scanned: 1.
+Organisations: 34. Scanned: 32 (7 of them partly blocked). Blocked: 1. Not scanned: 1. Government platforms: 7.
 
 Every point links to the page that proves it. A score is a starting point, not a judgement. Each organisation gets steps to raise its score, and we will gladly re-scan anyone who improves. To send a correction, open an issue.
 
@@ -14,28 +14,115 @@ The list is in A to Z order.
 
 | Organisation | Sector | Country | Score | Level | Status |
 |---|---|---|---|---|---|
+| [Al Rajhi Bank](#org-al-rajhi-bank) | banking | SA | 0 | Not yet | Scanned, partly blocked |
+| [Arab National Bank](#org-arab-national-bank) | banking | SA | 10 | Not yet | Scanned |
+| [Bahrain Open Data](#org-bahrain-open-data) | government | BH | 20 | Early | Scanned |
 | [Careem](#org-careem) | consumer | AE | 0 | Not yet | Scanned |
 | [e&](#org-e) | telecom | AE | 0 | Not yet | Scanned |
 | [Emirates NBD](#org-emirates-nbd) | banking | AE | 0 | Not yet | Scanned, partly blocked |
 | [Fawry](#org-fawry) | payments | EG | 0 | Not yet | Scanned |
 | [Foodics](#org-foodics) | business-software | SA | 20 | Early | Scanned, partly blocked |
+| [Gulf International Bank](#org-gulf-international-bank) | banking | BH | 20 | Early | Scanned |
 | [HyperPay](#org-hyperpay) | payments | SA | 25 | Early | Scanned |
 | [Lean Technologies](#org-lean-technologies) | open-banking | SA | 45 | Early | Scanned |
+| [Mashreq](#org-mashreq) | banking | AE | 10 | Not yet | Scanned |
+| [Morocco Open Data](#org-morocco-open-data) | government | MA | 20 | Early | Scanned |
 | [Moyasar](#org-moyasar) | payments | SA | 55 | On the way | Scanned |
 | [noon](#org-noon) | consumer | AE | — | — | Not scanned |
+| [Ooredoo](#org-ooredoo) | telecom | QA | 60 | On the way | Scanned, partly blocked |
 | [Paymob](#org-paymob) | payments | EG | 80 | Agent-ready | Scanned |
+| [Qatar Open Data](#org-qatar-open-data) | government | QA | 10 | Not yet | Scanned |
 | [Qoyod](#org-qoyod) | business-software | SA | 15 | Not yet | Scanned, partly blocked |
+| [Riyad Bank](#org-riyad-bank) | banking | SA | 10 | Not yet | Scanned |
 | [Salla](#org-salla) | e-commerce | SA | 80 | Agent-ready | Scanned |
+| [Saudi MOFA Open Data](#org-saudi-mofa-open-data) | government | SA | 0 | Not yet | Blocked |
+| [Saudi National Address](#org-saudi-national-address) | government | SA | 10 | Not yet | Scanned |
 | [stc](#org-stc) | telecom | SA | 0 | Not yet | Scanned |
 | [Tabby](#org-tabby) | fintech | AE | 65 | On the way | Scanned |
 | [Tamara](#org-tamara) | fintech | SA | 35 | Early | Scanned |
 | [Tap Payments](#org-tap-payments) | payments | KW | 35 | Early | Scanned |
 | [Tarabut](#org-tarabut) | open-banking | BH | 45 | Early | Scanned |
+| [UAE PASS](#org-uae-pass) | government | AE | 45 | Early | Scanned |
 | [Unifonic](#org-unifonic) | messaging | SA | 25 | Early | Scanned |
 | [Wafeq](#org-wafeq) | business-software | SA | 75 | On the way | Scanned |
+| [Zain KSA](#org-zain-ksa) | telecom | SA | 0 | Not yet | Scanned, partly blocked |
+| [ZATCA](#org-zatca) | government | SA | 10 | Not yet | Scanned, partly blocked |
 | [Zid](#org-zid) | e-commerce | SA | 60 | On the way | Scanned |
 
 ## Details
+
+<a id="org-al-rajhi-bank"></a>
+
+### Al Rajhi Bank
+
+Score: **0 / 100** (Not yet). Website: https://www.alrajhibank.com.sa/. Developer portal: https://developer.alrajhibank.com.sa/open-banking/.
+
+Blocked: developer portal (the site refused the scanner (HTTP 200)). Items that need these pages are marked "blocked", not "missing".
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+| llms.txt | 0 / 10 (blocked) | — | llms.txt: the site refused the scanner (HTTP 200). |
+| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). AI agents may meet the same wall. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
+<a id="org-arab-national-bank"></a>
+
+### Arab National Bank
+
+Score: **10 / 100** (Not yet). Website: https://www.anb.com.sa/. Developer portal: https://developer.anb.com.sa/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.anb.com.sa/llms.txt, https://developer.anb.com.sa/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://developer.anb.com.sa/) | Docs load without a browser (2214 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
+<a id="org-bahrain-open-data"></a>
+
+### Bahrain Open Data
+
+Score: **20 / 100** (Early). Website: https://www.data.gov.bh/. Developer portal: https://www.data.gov.bh/api-console/explore/v2.1/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.data.gov.bh/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://www.data.gov.bh/api-console/explore/v2.1/) | Docs load without a browser (1450 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 10 / 10 | [evidence](https://www.data.gov.bh/api-console/explore/v2.1/?flg=ar-001) | The docs page is in Arabic (lang="ar", 593 Arabic letters). |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 
 <a id="org-careem"></a>
 
@@ -175,6 +262,30 @@ How to improve:
 - Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
 - Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 
+<a id="org-gulf-international-bank"></a>
+
+### Gulf International Bank
+
+Score: **20 / 100** (Early). Website: https://www.gib.com/. Developer portal: https://apibanking.gib.com/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.gib.com/llms.txt, https://apibanking.gib.com/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://apibanking.gib.com/) | Docs load without a browser (6768 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 10 / 10 | [evidence](https://apibanking.gib.com/ar/index.html) | An Arabic version of the developer docs exists (6120 Arabic letters). |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
 <a id="org-hyperpay"></a>
 
 ### HyperPay
@@ -222,6 +333,54 @@ How to improve:
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
+<a id="org-mashreq"></a>
+
+### Mashreq
+
+Score: **10 / 100** (Not yet). Website: https://www.mashreq.com/. Developer portal: https://developer.mashreq.com/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.mashreq.com/llms.txt, https://developer.mashreq.com/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://developer.mashreq.com/) | Docs load without a browser (5000 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
+<a id="org-morocco-open-data"></a>
+
+### Morocco Open Data
+
+Score: **20 / 100** (Early). Website: https://data.gov.ma/. Developer portal: https://data.gov.ma/fr/guide-api.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 (blocked) | — | llms.txt: the site refused the scanner (HTTP 403). |
+| Agent-readable documentation | 10 / 10 | [evidence](https://data.gov.ma/fr/guide-api) | Docs load without a browser (113674 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 10 / 10 | [evidence](https://data.gov.ma/ar/%D8%AF%D9%84%D9%8A%D9%84-%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA) | An Arabic version of the developer docs exists (49736 Arabic letters). |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
 <a id="org-moyasar"></a>
 
 ### Moyasar
@@ -250,6 +409,30 @@ How to improve:
 
 Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
 
+<a id="org-ooredoo"></a>
+
+### Ooredoo
+
+Score: **60 / 100** (On the way). Website: https://www.ooredoo.com/. Developer portal: https://developer.ooredoo.com/.
+
+Blocked: website (the site refused the scanner (HTTP 403)). Items that need these pages are marked "blocked", not "missing".
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 15 / 15 | [evidence](https://developer.ooredoo.com/) | Public docs show real endpoints (for example "https://api.ooredoo.com/oauth/v4/token"). |
+| OpenAPI description | 15 / 15 | [evidence](https://developer.ooredoo.com/sites/default/files/apidoc_specs/sim-swap.yaml) | OpenAPI 3.0.3 file, public and machine-readable. |
+| llms.txt | 10 / 10 | [evidence](https://developer.ooredoo.com/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
+| Agent-readable documentation | 10 / 10 | [evidence](https://developer.ooredoo.com/api/sim-swap) | Docs load without a browser (8421 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 10 / 10 | [evidence](https://developer.ooredoo.com/ar) | An Arabic version of the developer docs exists (1123 Arabic letters). |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
 <a id="org-paymob"></a>
 
 ### Paymob
@@ -269,6 +452,31 @@ Score: **80 / 100** (Agent-ready). Website: https://paymob.com/. Developer porta
 How to improve:
 
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
+<a id="org-qatar-open-data"></a>
+
+### Qatar Open Data
+
+Score: **10 / 100** (Not yet). Website: https://www.data.gov.qa/. Developer portal: https://www.data.gov.qa/api-console/explore/v2.1/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.data.gov.qa/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://www.data.gov.qa/api-console/explore/v2.1/?flg=ar-001) | Docs load without a browser (601 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://www.data.gov.qa/api-console/explore/v2.1/?flg=ar-001), but it is not developer docs. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-qoyod"></a>
@@ -299,6 +507,33 @@ How to improve:
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
+<a id="org-riyad-bank"></a>
+
+### Riyad Bank
+
+Score: **10 / 100** (Not yet). Website: https://www.riyadbank.com/. Developer portal: https://www.riyadbank.com/riyadaccess.
+
+Note: Riyad Access is an API sandbox for corporate clients. Developers sign up to see the API docs.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.riyadbank.com/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://www.riyadbank.com/riyadaccess) | Docs load without a browser (4631 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://www.riyadbank.com/ar/), but it is not developer docs. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
 <a id="org-salla"></a>
 
 ### Salla
@@ -319,6 +554,57 @@ How to improve:
 
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Your docs show the API supports Arabic. Add Arabic developer docs to get the full 10 points.
+
+<a id="org-saudi-mofa-open-data"></a>
+
+### Saudi MOFA Open Data
+
+Score: **0 / 100** (Not yet). Website: https://www.mofa.gov.sa/. Developer portal: https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx.
+
+Blocked: website (the site did not answer (UND_ERR_CONNECT_TIMEOUT)); developer portal (the site did not answer (UND_ERR_CONNECT_TIMEOUT)). Items that need these pages are marked "blocked", not "missing".
+
+Note: The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds from our scanner (checked with curl). The scanner gives up on a connection after 10 seconds, so every page counts as blocked. AI agents with a short timeout may meet the same wall.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| llms.txt | 0 / 10 (blocked) | — | llms.txt: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). AI agents may meet the same wall. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
+<a id="org-saudi-national-address"></a>
+
+### Saudi National Address
+
+Score: **10 / 100** (Not yet). Website: https://www.address.gov.sa/. Developer portal: https://api.address.gov.sa/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.address.gov.sa/llms.txt, https://api.address.gov.sa/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://api.address.gov.sa/) | Docs load without a browser (1250 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-stc"></a>
 
@@ -438,6 +724,28 @@ How to improve:
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
+<a id="org-uae-pass"></a>
+
+### UAE PASS
+
+Score: **45 / 100** (Early). Website: https://www.uaepass.ae/. Developer portal: https://docs.uaepass.ae/.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 15 / 15 | [evidence](https://docs.uaepass.ae/feature-guides/data-processing-consent/endpoints/send-consent-request.md) | API reference shows real endpoints (for example "https://stg-apis.uaepass.ae/api/v1/consent/transaction/send"). |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 10 / 10 | [evidence](https://docs.uaepass.ae/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
+| Agent-readable documentation | 10 / 10 | [evidence](https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types) | Docs load without a browser (2430 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 10 / 10 | [evidence](https://docs.uaepass.ae/llms.txt) | The docs describe an OAuth flow where a user gives an app limited access. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
 <a id="org-unifonic"></a>
 
 ### Unifonic
@@ -482,6 +790,57 @@ How to improve:
 
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
+<a id="org-zain-ksa"></a>
+
+### Zain KSA
+
+Score: **0 / 100** (Not yet). Website: https://sa.zain.com/. Developer portal: https://developer.sa.zain.com/.
+
+Blocked: developer portal (the site refused the scanner (HTTP 200)). Items that need these pages are marked "blocked", not "missing".
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://sa.zain.com/llms.txt, https://developer.sa.zain.com/llms.txt. |
+| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). AI agents may meet the same wall. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 200). |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+
+<a id="org-zatca"></a>
+
+### ZATCA
+
+Score: **10 / 100** (Not yet). Website: https://zatca.gov.sa/. Developer portal: https://sandbox.zatca.gov.sa/.
+
+Blocked: developer portal (the site did not answer (UND_ERR_CONNECT_TIMEOUT)). Items that need these pages are marked "blocked", not "missing".
+
+Note: The e-invoicing developer portal (sandbox.zatca.gov.sa) did not answer our scanner (connection timed out after 60 seconds, 2026-12-10). It may only answer from inside Saudi Arabia.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| llms.txt | 10 / 10 | [evidence](https://zatca.gov.sa/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
+| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). AI agents may meet the same wall. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 
 <a id="org-zid"></a>
 

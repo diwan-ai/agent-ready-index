@@ -99,6 +99,9 @@ function itemAr(i, org) {
   return FAIL_AR[i.id];
 }
 
+// How many orgs are government platforms (kind: government). Older scans have no kind: they count as companies.
+const govCount = (scan) => scan.orgs.filter((o) => o.kind === "government").length;
+
 function counts(scan) {
   const c = { scanned: 0, "partly-blocked": 0, blocked: 0, "not-scanned": 0 };
   for (const o of scan.orgs) c[o.status]++;
@@ -113,7 +116,7 @@ export function renderEn(scan) {
   const L = [];
   L.push("# Agent-Ready Index: scores", "", "[العربية](SCORES.md)", "");
   L.push(`Scan: **${scan.scan}** (run on ${scan.date}). Method: [v${scan.method_version}](METHOD.en.md). Raw data: [data/scans/${scan.scan}.json](data/scans/${scan.scan}.json).`, "");
-  L.push(`Organisations: ${scan.orgs.length}. Scanned: ${c.scanned + c["partly-blocked"]} (${c["partly-blocked"]} of them partly blocked). Blocked: ${c.blocked}. Not scanned: ${c["not-scanned"]}.`, "");
+  L.push(`Organisations: ${scan.orgs.length}. Scanned: ${c.scanned + c["partly-blocked"]} (${c["partly-blocked"]} of them partly blocked). Blocked: ${c.blocked}. Not scanned: ${c["not-scanned"]}. Government platforms: ${govCount(scan)}.`, "");
   L.push("Every point links to the page that proves it. A score is a starting point, not a judgement. Each organisation gets steps to raise its score, and we will gladly re-scan anyone who improves. To send a correction, open an issue.", "");
   L.push("## Scores", "", "The list is in A to Z order.", "");
   L.push("| Organisation | Sector | Country | Score | Level | Status |", "|---|---|---|---|---|---|");
@@ -180,7 +183,7 @@ export function renderAr(scan) {
   const L = [];
   L.push('<div dir="rtl">', "", "# مؤشر الجاهزية للوكلاء: النتائج", "", "[English](SCORES.en.md)", "");
   L.push(`الفحص: **${scan.scan}** (أُجري في ${scan.date}). طريقة التقييم: [v${scan.method_version}](METHOD.md). البيانات الكاملة: [data/scans/${scan.scan}.json](data/scans/${scan.scan}.json).`, "");
-  L.push(`عدد الجهات: ${scan.orgs.length}. تم فحص: ${c.scanned + c["partly-blocked"]} (منها ${c["partly-blocked"]} مع حجب جزئي). محجوب: ${c.blocked}. لم تُفحص: ${c["not-scanned"]}.`, "");
+  L.push(`عدد الجهات: ${scan.orgs.length}. تم فحص: ${c.scanned + c["partly-blocked"]} (منها ${c["partly-blocked"]} مع حجب جزئي). محجوب: ${c.blocked}. لم تُفحص: ${c["not-scanned"]}. منصات حكومية: ${govCount(scan)}.`, "");
   L.push("ترتبط كل نقطة بالصفحة التي تثبتها. الدرجة نقطة بداية وليست حكمًا. تحصل كل جهة على خطوات لرفع درجتها، ويسعدنا إعادة فحص أي جهة تُجري تحسينات. لإرسال تصحيح، افتح تذكرة.", "");
   L.push("## النتائج", "", "القائمة مرتبة أبجديًا حسب الاسم.", "");
   L.push("| الجهة | القطاع | الدولة | الدرجة | المستوى | الحالة |", "|---|---|---|---|---|---|");

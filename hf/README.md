@@ -42,7 +42,7 @@ One row = one organisation in one monthly scan. The file for each month is in `s
 ## Columns
 
 - `scan`, `date`, `method_version`: the month of the scan, the day it ran, and the version of the [method](https://github.com/diwan-ai/agent-ready-index/blob/main/METHOD.en.md).
-- `name`, `sector`, `country`, `website`, `developer_portal`: the organisation.
+- `name`, `kind` (company or government), `sector`, `country`, `website`, `developer_portal`: the organisation.
 - `status`: `scanned`, `partly-blocked` (the site refused some requests; this is not counted as missing evidence) or `not-scanned`.
 - `score` (0 to 100) and `level_id` / `level_en` / `level_ar`.
 - `points_<check>`: the points for each check (`mcp`, `api_docs`, `openapi`, `llms_txt`, `agent_readable`, `agent_signin`, `arabic`).

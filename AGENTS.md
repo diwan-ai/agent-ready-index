@@ -18,7 +18,7 @@ This repo holds the Agent-Ready Index. Each organisation gets a score from 0 to 
 |---|---|
 | `METHOD.md`, `METHOD.en.md` | The scoring method (Arabic, English). Items, points, grades, rules. |
 | `README.md`, `README.en.md` | What the index is (Arabic, English). |
-| `data/targets.yaml` | The organisations to scan: name, sector, country code. |
+| `data/targets.yaml` | The organisations to scan: name, kind (company or government), sector, country code. |
 | `scripts/` | The scan script and its helpers (being built). |
 | `tests/` | Tests for the scan script (being built). |
 | `LICENSE` (MIT, code), `LICENSE-DATA` (CC0, data) | Licences. |

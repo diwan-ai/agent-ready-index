@@ -11,7 +11,7 @@
 
 ## Data
 
-- [Organisations to scan](https://github.com/diwan-ai/agent-ready-index/blob/main/data/targets.yaml): Name, sector and country of each organisation in the first scan.
+- [Organisations to scan](https://github.com/diwan-ai/agent-ready-index/blob/main/data/targets.yaml): Name, kind (company or government), sector and country of each organisation we scan.
 
 ## Optional
 

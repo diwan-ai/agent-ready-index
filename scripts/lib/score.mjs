@@ -647,6 +647,8 @@ export async function checkArabic(get, ctx) {
 export async function scanOrg(target, client) {
   const base = {
     name: target.name, sector: target.sector, country: target.country,
+    // company (default) or government (a government platform, for example an open data portal or a national ID service).
+    kind: target.kind === "government" ? "government" : "company",
     website: target.website || null, developer_portal: target.developer_portal || null,
     note: target.note || null, note_ar: target.note_ar || null,
   };
