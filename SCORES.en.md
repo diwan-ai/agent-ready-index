@@ -2,9 +2,9 @@
 
 [العربية](SCORES.md)
 
-Scan: **2026-12** (run on 2026-12-10). Method: [v0.1](METHOD.en.md). Raw data: [data/scans/2026-12.json](data/scans/2026-12.json).
+Scan: **2026-12** (run on 2026-12-10). Method: [v0.2](METHOD.en.md). Raw data: [data/scans/2026-12.json](data/scans/2026-12.json).
 
-Organisations: 20. Scanned: 18 (3 of them partly blocked). Blocked: 0. Not scanned: 2.
+Organisations: 20. Scanned: 19 (4 of them partly blocked). Blocked: 0. Not scanned: 1.
 
 Every point links to the page that proves it. A score is a starting point, not a judgement. Each organisation gets steps to raise its score, and we will gladly re-scan anyone who improves. To send a correction, open an issue.
 
@@ -16,24 +16,24 @@ The list is in A to Z order.
 |---|---|---|---|---|---|
 | [Careem](#org-careem) | consumer | AE | 0 | Not yet | Scanned |
 | [e&](#org-e) | telecom | AE | 0 | Not yet | Scanned |
-| [Emirates NBD](#org-emirates-nbd) | banking | AE | — | — | Not scanned |
+| [Emirates NBD](#org-emirates-nbd) | banking | AE | 0 | Not yet | Scanned, partly blocked |
 | [Fawry](#org-fawry) | payments | EG | 0 | Not yet | Scanned |
 | [Foodics](#org-foodics) | business-software | SA | 20 | Early | Scanned, partly blocked |
 | [HyperPay](#org-hyperpay) | payments | SA | 25 | Early | Scanned |
-| [Lean Technologies](#org-lean-technologies) | open-banking | SA | 65 | On the way | Scanned |
-| [Moyasar](#org-moyasar) | payments | SA | 50 | On the way | Scanned |
+| [Lean Technologies](#org-lean-technologies) | open-banking | SA | 45 | Early | Scanned |
+| [Moyasar](#org-moyasar) | payments | SA | 55 | On the way | Scanned |
 | [noon](#org-noon) | consumer | AE | — | — | Not scanned |
-| [Paymob](#org-paymob) | payments | EG | 50 | On the way | Scanned |
+| [Paymob](#org-paymob) | payments | EG | 65 | On the way | Scanned |
 | [Qoyod](#org-qoyod) | business-software | SA | 15 | Not yet | Scanned, partly blocked |
-| [Salla](#org-salla) | e-commerce | SA | 75 | On the way | Scanned |
+| [Salla](#org-salla) | e-commerce | SA | 80 | Agent-ready | Scanned |
 | [stc](#org-stc) | telecom | SA | 0 | Not yet | Scanned |
-| [Tabby](#org-tabby) | fintech | AE | 50 | On the way | Scanned |
+| [Tabby](#org-tabby) | fintech | AE | 60 | On the way | Scanned |
 | [Tamara](#org-tamara) | fintech | SA | 35 | Early | Scanned |
 | [Tap Payments](#org-tap-payments) | payments | KW | 35 | Early | Scanned |
 | [Tarabut](#org-tarabut) | open-banking | BH | 10 | Not yet | Scanned, partly blocked |
 | [Unifonic](#org-unifonic) | messaging | SA | 25 | Early | Scanned |
 | [Wafeq](#org-wafeq) | business-software | SA | 75 | On the way | Scanned |
-| [Zid](#org-zid) | e-commerce | SA | 75 | On the way | Scanned |
+| [Zid](#org-zid) | e-commerce | SA | 60 | On the way | Scanned |
 
 ## Details
 
@@ -57,13 +57,13 @@ Note: No developer portal link found on careem.com.
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish public API docs that show real endpoints and open without a sign-in.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-e"></a>
 
@@ -85,19 +85,44 @@ Note: No developer portal link found on eand.com.
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish public API docs that show real endpoints and open without a sign-in.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-emirates-nbd"></a>
 
 ### Emirates NBD
 
-Not scanned. The website (emiratesnbd.com) shows a Cloudflare bot check to automated clients, so we could not load it to confirm the website and find a developer portal.
+Score: **0 / 100** (Not yet). Website: https://www.emiratesnbd.com/. Developer portal: https://apisouq.emiratesnbd.com/.
+
+Blocked: website (the site refused the scanner (HTTP 403)). Items that need these pages are marked "blocked", not "missing".
+
+Note: The main website shows a Cloudflare bot check to automated clients, also with a 60-second timeout and a headless browser (2026-12-10). The developer portal API Souq (on emiratesnbd.com) loads, but its public page shows no API docs, and it asks developers to register.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.emiratesnbd.com/llms.txt, https://apisouq.emiratesnbd.com/llms.txt. |
+| Agent-readable documentation | 0 / 10 | — | The docs page needs a browser (JavaScript) to show its text: only 7 characters without one. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-fawry"></a>
 
@@ -119,13 +144,13 @@ Note: No developer portal link found on fawry.com.
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish public API docs that show real endpoints and open without a sign-in.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-foodics"></a>
 
@@ -148,7 +173,7 @@ Blocked: developer portal (robots.txt asks scanners not to read this page). Item
 How to improve:
 
 - Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 
 <a id="org-hyperpay"></a>
 
@@ -164,43 +189,44 @@ Score: **25 / 100** (Early). Website: https://www.hyperpay.com/. Developer porta
 | llms.txt | 0 / 10 | — | No valid llms.txt at https://www.hyperpay.com/llms.txt, https://hyperpay.docs.oppwa.com/llms.txt. |
 | Agent-readable documentation | 10 / 10 | [evidence](https://hyperpay.docs.oppwa.com/tutorials/mp-guide/quick-start-guide) | Docs load without a browser (7315 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-lean-technologies"></a>
 
 ### Lean Technologies
 
-Score: **65 / 100** (On the way). Website: https://leantech.me/. Developer portal: https://docs.leantech.me/.
+Score: **45 / 100** (Early). Website: https://leantech.me/. Developer portal: https://docs.leantech.me/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 30 / 30 | [evidence](https://docs.leantech.me/docs/use-lean-docs-with-ai-and-mcp) | MCP server documented on the organisation's own developer site. It looks like a documentation MCP server (it serves the docs; it may not act on accounts). |
+| Official MCP server | 10 / 30 | [evidence](https://docs.leantech.me/docs/use-lean-docs-with-ai-and-mcp.md) | MCP server documented on the organisation's own developer site. It only serves the documentation (the page says "documentation MCP"), so it gets the docs-only 10 points. |
 | Public API documentation | 15 / 15 | [evidence](https://docs.leantech.me/reference/postoauth2token.md) | API reference shows real endpoints (for example "paths: /oauth2/token"). |
 | OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 10 / 10 | [evidence](https://docs.leantech.me/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.leantech.me/) | Docs load without a browser (8448 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
+- Your MCP server only serves the docs. Offer an MCP server that acts on account data (for example orders, payments or invoices) with safe sign-in, to get the full 30 points.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-moyasar"></a>
 
 ### Moyasar
 
-Score: **50 / 100** (On the way). Website: https://moyasar.com/. Developer portal: https://docs.moyasar.com/.
+Score: **55 / 100** (On the way). Website: https://moyasar.com/. Developer portal: https://docs.moyasar.com/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
@@ -210,42 +236,41 @@ Score: **50 / 100** (On the way). Website: https://moyasar.com/. Developer porta
 | llms.txt | 10 / 10 | [evidence](https://docs.moyasar.com/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.moyasar.com/) | Docs load without a browser (2543 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 5 / 10 | [evidence](https://docs.moyasar.com/docs/guides/references/form-configuration/translations.md) | No Arabic developer docs, but the docs show the API supports Arabic ("Arabic and English"). |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Your docs show the API supports Arabic. Add Arabic developer docs to get the full 10 points.
 
 <a id="org-noon"></a>
 
 ### noon
 
-Not scanned. The website (noon.com) did not answer automated clients (timeout), so we could not load it to confirm the website and find a developer portal.
+Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
 
 <a id="org-paymob"></a>
 
 ### Paymob
 
-Score: **50 / 100** (On the way). Website: https://paymob.com/. Developer portal: https://developers.paymob.com/paymob-docs/getting-started/overview.
+Score: **65 / 100** (On the way). Website: https://paymob.com/. Developer portal: https://developers.paymob.com/paymob-docs/getting-started/overview.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 30 / 30 | [evidence](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | MCP server documented on the organisation's own developer site. |
-| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the pages it read without a browser. |
+| Official MCP server | 30 / 30 | [evidence](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | MCP server documented on the organisation's own developer site. It acts on account data (the page says "manage Paymob payments"), so it gets the full 30 points. |
+| Public API documentation | 15 / 15 | [evidence](https://developers.paymob.com/api-runner/paymob-solutions-s-a-e/paymob-docs) | The docs need JavaScript. The page's own data lists real endpoints (for example "https://accept.paymob.com/api/acceptance/post_pay"). |
 | OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 0 / 10 | — | No valid llms.txt at https://paymob.com/llms.txt, https://developers.paymob.com/llms.txt. |
 | Agent-readable documentation | 10 / 10 | [evidence](https://developers.paymob.com/paymob-docs/getting-started/overview) | Docs load without a browser (6659 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 10 / 10 | [evidence](https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp) | The MCP server page documents OAuth sign-in. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish public API docs that show real endpoints and open without a sign-in.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-qoyod"></a>
 
@@ -263,38 +288,38 @@ Blocked: website (the site refused the scanner (HTTP 403)). Items that need thes
 | llms.txt | 0 / 10 | — | No valid llms.txt at https://www.qoyod.com/llms.txt, https://apidoc.qoyod.com/llms.txt. |
 | Agent-readable documentation | 0 / 10 | — | The docs page needs a browser (JavaScript) to show its text: only 9 characters without one. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
 - Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-salla"></a>
 
 ### Salla
 
-Score: **75 / 100** (On the way). Website: https://salla.com/. Developer portal: https://docs.salla.dev/.
+Score: **80 / 100** (Agent-ready). Website: https://salla.com/. Developer portal: https://docs.salla.dev/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 30 / 30 | [evidence](https://registry.modelcontextprotocol.io/v0/servers/dev.salla%2Fmerchant/versions/latest) | Official MCP Registry record dev.salla/merchant (name space dev.salla belongs to salla.dev). |
+| Official MCP server | 30 / 30 | [evidence](https://registry.modelcontextprotocol.io/v0/servers/dev.salla%2Fmerchant/versions/latest) | Official MCP Registry record dev.salla/merchant (name space dev.salla belongs to salla.dev). It acts on account data (the page says "Run your Salla store from any AI app: orders"), so it gets the full 30 points. |
 | Public API documentation | 15 / 15 | [evidence](https://docs.salla.dev/) | Public docs show real endpoints (for example "https://api.salla.dev/admin/v2"). |
 | OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 10 / 10 | [evidence](https://salla.com/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.salla.dev/) | Docs load without a browser (8112 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 10 / 10 | [evidence](https://mcp.salla.dev/.well-known/oauth-authorization-server) | OAuth authorization server metadata is public (/.well-known/oauth-authorization-server). |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 5 / 10 | [evidence](https://docs.salla.dev/multi-lang-support.md) | No Arabic developer docs, but the docs show the API supports Arabic ("Accept-Language, a request HTTP header, advertises which languages the merchant "). |
 
 How to improve:
 
 - Publish your OpenAPI file at a public URL and link to it from the docs.
-- Add an Arabic version of the developer docs.
+- Your docs show the API supports Arabic. Add Arabic developer docs to get the full 10 points.
 
 <a id="org-stc"></a>
 
@@ -316,35 +341,35 @@ Note: No developer portal link found on stc.com.sa.
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish public API docs that show real endpoints and open without a sign-in.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-tabby"></a>
 
 ### Tabby
 
-Score: **50 / 100** (On the way). Website: https://tabby.ai/. Developer portal: https://docs.tabby.ai/.
+Score: **60 / 100** (On the way). Website: https://tabby.ai/. Developer portal: https://docs.tabby.ai/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Official MCP server | 10 / 30 | [evidence](https://docs.tabby.ai/introduction/ai-tools.md) | MCP server documented on the organisation's own developer site. It only serves the documentation (the page says "documentation only"), so it gets the docs-only 10 points. |
 | Public API documentation | 15 / 15 | [evidence](https://docs.tabby.ai/api-reference/response-codes.md) | API reference shows real endpoints (for example "POST /api/v2/checkout"). |
 | OpenAPI description | 15 / 15 | [evidence](https://docs.tabby.ai/openapi.yaml) | OpenAPI 3.1.0 file, public and machine-readable. |
 | llms.txt | 10 / 10 | [evidence](https://docs.tabby.ai/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
-| Agent-readable documentation | 10 / 10 | [evidence](https://docs.tabby.ai/) | Docs load without a browser (51145 characters of text) and robots.txt does not block AI agents. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://docs.tabby.ai/) | Docs load without a browser (51280 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://docs.tabby.ai/ar/marketing/toolkit), but it is not developer docs. |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Your MCP server only serves the docs. Offer an MCP server that acts on account data (for example orders, payments or invoices) with safe sign-in, to get the full 30 points.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-tamara"></a>
 
@@ -360,14 +385,14 @@ Score: **35 / 100** (Early). Website: https://tamara.co/. Developer portal: http
 | llms.txt | 10 / 10 | [evidence](https://docs.tamara.co/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.tamara.co/reference) | Docs load without a browser (2560029 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-tap-payments"></a>
 
@@ -383,14 +408,14 @@ Score: **35 / 100** (Early). Website: https://www.tap.company/. Developer portal
 | llms.txt | 10 / 10 | [evidence](https://developers.tap.company/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://developers.tap.company/docs) | Docs load without a browser (14691 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-tarabut"></a>
 
@@ -413,7 +438,7 @@ Blocked: developer portal (the site refused the scanner (HTTP 429)). Items that 
 How to improve:
 
 - Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 
 <a id="org-unifonic"></a>
@@ -430,15 +455,15 @@ Score: **25 / 100** (Early). Website: https://www.unifonic.com/. Developer porta
 | llms.txt | 0 / 10 | — | No valid llms.txt at https://www.unifonic.com/llms.txt, https://docs.unifonic.com/llms.txt. |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.unifonic.com/smart/project-products-documentation/authenticate-overview) | Docs load without a browser (7097 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Publish an official MCP server and list it in the official MCP Registry under your own domain.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
 - Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-wafeq"></a>
 
@@ -448,60 +473,60 @@ Score: **75 / 100** (On the way). Website: https://www.wafeq.com/. Developer por
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 30 / 30 | [evidence](https://docs.wafeq.com/accounting/mcp) | MCP server documented on the organisation's own developer site. |
+| Official MCP server | 30 / 30 | [evidence](https://docs.wafeq.com/accounting/mcp) | MCP server documented on the organisation's own developer site. It acts on account data (the page says "draft a bill"), so it gets the full 30 points. |
 | Public API documentation | 15 / 15 | [evidence](https://docs.wafeq.com/) | Public docs show real endpoints (for example "https://api.wafeq.com/v1/contacts"). |
 | OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 10 / 10 | [evidence](https://www.wafeq.com/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.wafeq.com/accounting/reference/contacts_create) | Docs load without a browser (15153 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 10 / 10 | [evidence](https://docs.wafeq.com/accounting/mcp) | The MCP server page documents OAuth sign-in. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
 - Publish your OpenAPI file at a public URL and link to it from the docs.
-- Add an Arabic version of the developer docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-zid"></a>
 
 ### Zid
 
-Score: **75 / 100** (On the way). Website: https://zid.sa/. Developer portal: https://docs.zid.sa/.
+Score: **60 / 100** (On the way). Website: https://zid.sa/. Developer portal: https://docs.zid.sa/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
-| Official MCP server | 30 / 30 | [evidence](https://docs.zid.sa/our-custom-mcp-server-1363315m0.md) | MCP server documented on the organisation's own developer site. It looks like a documentation MCP server (it serves the docs; it may not act on accounts). |
+| Official MCP server | 10 / 30 | [evidence](https://docs.zid.sa/our-custom-mcp-server-1363315m0.md) | MCP server documented on the organisation's own developer site. It only serves the documentation (the page says "to fetch this API documentation"), so it gets the docs-only 10 points. |
 | Public API documentation | 15 / 15 | [evidence](https://docs.zid.sa/create-product-types-2197235m0.md) | API reference shows real endpoints (for example "POST /v1/products/"). |
 | OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 10 / 10 | [evidence](https://zid.sa/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
 | Agent-readable documentation | 10 / 10 | [evidence](https://docs.zid.sa/) | Docs load without a browser (4055 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 10 / 10 | [evidence](https://docs.zid.sa/authorization.md) | The docs describe an OAuth flow where a user gives an app limited access. |
-| Arabic | 0 / 10 | — | No Arabic version of the developer docs found (no lang="ar" page and no Arabic link on the portal). |
+| Arabic | 5 / 10 | [evidence](https://docs.zid.sa/get-attribute-presets.md) | No Arabic developer docs, but the docs show the API supports Arabic ("in both Arabic"). |
 
 How to improve:
 
+- Your MCP server only serves the docs. Offer an MCP server that acts on account data (for example orders, payments or invoices) with safe sign-in, to get the full 30 points.
 - Publish your OpenAPI file at a public URL and link to it from the docs.
-- Add an Arabic version of the developer docs.
+- Your docs show the API supports Arabic. Add Arabic developer docs to get the full 10 points.
 
 ## How the scanner checks
 
-The scanner is [scripts/scan.mjs](scripts/scan.mjs). It reads only public pages. It sends the User-Agent `DiwanAgentReadyScanner/0.1 (+https://github.com/diwan-ai/agent-ready-index)`, obeys robots.txt, waits between requests, and stops each request after 15 seconds. It never signs in and never tests private systems. If a site refuses it, we write "blocked" and do not count that as missing evidence.
+The scanner is [scripts/scan.mjs](scripts/scan.mjs). It reads only public pages. It sends the User-Agent `DiwanAgentReadyScanner/0.1 (+https://github.com/diwan-ai/agent-ready-index)`, obeys robots.txt, waits between requests, and stops each request after 15 seconds (60 seconds for a few slow sites). It never signs in and never tests private systems. If a site refuses it, we write "blocked" and do not count that as missing evidence.
 
-It reads: the main website, the developer portal (only when the website links to it or it is on the organisation's own domain), up to 2 docs pages linked from the portal, and `/llms.txt` on both sites.
+It reads: the main website, the developer portal (only when the website links to it or it is on the organisation's own domain), up to 2 docs pages linked from the portal, and `/llms.txt` on both sites. When a docs page has almost no text without JavaScript, it opens ONE such page in a headless browser (Chromium, same User-Agent, same robots.txt rules).
 
 | Item | Points | Signal the scanner uses |
 |---|---|---|
-| Official MCP server | 30 | A record in the official MCP Registry (`registry.modelcontextprotocol.io`) whose name space is the organisation's reversed domain (for example `com.example/...`), or whose remote URL is on its domain. The registry checks name spaces with DNS or HTTP, so this proves ownership. Or: a page on the organisation's domain, linked from its docs, that describes its MCP server. |
-| Public API documentation | 15 | The developer portal loads (HTTP 200) and its pages (or up to 2 API reference pages they link to) show a real endpoint: an `api.` URL with a path on the organisation's own domain, an OpenAPI `paths` entry, or an HTTP method and a path. A public OpenAPI file on the portal also counts. |
+| Official MCP server | 30 (product) or 10 (docs-only) | Where: a record in the official MCP Registry (`registry.modelcontextprotocol.io`) whose name space is the organisation's reversed domain (for example `com.example/...`), or whose remote URL is on its domain (the registry checks name spaces with DNS or HTTP, so this proves ownership); or a page on the organisation's domain, linked from its docs or its llms.txt, that describes its MCP server. Kind: 30 when the record or page says the server acts on account data (for example "create payment links", "manage orders", "real actions"). 10 when it only serves the docs, or when its public text does not show that it acts on account data. |
+| Public API documentation | 15 | The developer portal loads (HTTP 200) and its pages (or up to 2 API reference pages they link to) show a real endpoint: an API URL on the organisation's own domain (an `api.` host, or a `/api/` or `/v1/` path on a host that is not the docs site), an OpenAPI `paths` entry, or an HTTP method and a path. For docs that need JavaScript: the same signals in the page opened in a headless browser, or an API URL in the data the page ships. A public OpenAPI file on the portal also counts. |
 | OpenAPI description | 15 | A public file that parses as OpenAPI/Swagger (or a Postman collection): linked from the docs, or at `/openapi.json`, `/openapi.yaml` or `/swagger.json` on the portal. |
 | llms.txt | 10 | `/llms.txt` on the website or portal answers 200 with plain text (not HTML) whose first line is a `# ` title, as in llmstxt.org. |
 | Agent-readable documentation | 10 | A docs page shows at least 500 characters of text without JavaScript, and robots.txt does not block GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Google-Extended from it. |
 | Safe agent sign-in | 10 | One of: public `/.well-known/oauth-authorization-server` metadata with an `authorization_endpoint`; the MCP page says it uses OAuth; or the docs (or up to 2 OAuth pages they link to) describe a user OAuth flow: OAuth plus words like "authorization code", "redirect URI" or "consent screen". |
-| Arabic | 10 | A docs page with `lang="ar"` and Arabic text, an Arabic version linked from the portal (`hreflang="ar"`, `/ar/` or `?lang=ar`) with at least 200 Arabic letters, or the developer portal's llms.txt with Arabic text. The marketing website does not count. |
+| Arabic | 10 (docs) or 5 (API support) | 10: Arabic developer docs: a docs page with `lang="ar"`, an Arabic version linked from the portal (`hreflang="ar"`, `/ar/` or `?lang=ar`), or the portal's `/ar/` path, with at least 200 Arabic letters and developer words (for example "واجهة برمجة"); or the portal's llms.txt with Arabic text. 5: no Arabic docs, but a docs page says the API supports Arabic (for example `Accept-Language: ar`, an `ar` locale, Arabic and English texts). Marketing pages do not count. |
 
 Limits of this version:
 
-- Docs that need JavaScript to show text can hide real endpoints, OpenAPI links and MCP pages from the scanner. In that case the score can be lower than the truth. Send us a correction with the link.
-- "Arabic support in the API or MCP server" (without Arabic docs) cannot be checked by a script yet. It needs a person.
+- The headless browser opens at most one page per check, so docs that need JavaScript can still hide OpenAPI links and MCP pages. In that case the score can be lower than the truth. Send us a correction with the link.
+- The MCP kind (product or docs-only) and Arabic support come from words on public pages. The scanner does not connect to the MCP server or call the API.
 - The sign-in check uses simple signals from public docs. It does not test the flow.
-- Some MCP servers only serve the documentation; they do not act on accounts. METHOD v0.1 counts them, and the note says so.
 

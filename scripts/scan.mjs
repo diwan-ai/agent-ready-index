@@ -3,12 +3,14 @@
 // node scripts/scan.mjs --only Paymob    -> scan one org and print the result (writes nothing)
 // node scripts/scan.mjs --render-only    -> rebuild the SCORES files from the newest file in data/scans/
 // node scripts/scan.mjs --scan 2026-12   -> use this scan name instead of the current month
+// node scripts/scan.mjs --no-browser      -> do not open docs that need JavaScript in a headless browser
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import YAML from "yaml";
 import { createClient, USER_AGENT } from "./lib/http.mjs";
 import { scanOrg, METHOD_VERSION } from "./lib/score.mjs";
 import { renderEn, renderAr } from "./lib/render.mjs";
+import { openBrowser } from "./lib/browser.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const args = process.argv.slice(2);
@@ -37,14 +39,24 @@ let targets = YAML.parse(readFileSync(join(root, "data/targets.yaml"), "utf8"));
 const only = opt("--only");
 if (only) targets = targets.filter((t) => t.name.toLowerCase() === only.toLowerCase());
 
+// A headless browser for docs that need JavaScript (optional: without Playwright the scan still runs).
+const browser = args.includes("--no-browser") ? null : await openBrowser({ log: (m) => console.error(m) });
+
 const orgs = [];
 for (const t of targets) {
-  const client = createClient({ log: verbose ? (m) => console.error(`  [${t.name}] ${m}`) : () => {} });
+  const client = createClient({
+    log: verbose ? (m) => console.error(`  [${t.name}] ${m}`) : () => {},
+    // A slow site can get a longer timeout in targets.yaml (timeout_seconds).
+    ...(t.timeout_seconds ? { timeoutMs: t.timeout_seconds * 1000 } : {}),
+    renderImpl: browser ? browser.render : null,
+  });
   const res = await scanOrg(t, client);
   res.requests = client.requestCount();
+  if (client.renderCount()) res.rendered_pages = client.renderCount();
   orgs.push(res);
-  console.error(`${t.name}: ${res.status}${res.level ? `, ${res.score}/100` : ""} (${res.requests} requests)`);
+  console.error(`${t.name}: ${res.status}${res.level ? `, ${res.score}/100` : ""} (${res.requests} requests${res.rendered_pages ? `, ${res.rendered_pages} in a browser` : ""})`);
 }
+if (browser) await browser.close();
 
 const scan = {
   scan: scanName,

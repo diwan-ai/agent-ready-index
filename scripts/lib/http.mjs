@@ -1,13 +1,13 @@
 // A polite HTTP client for the scanner.
 // - It sends a generic User-Agent (no personal names or emails).
 // - It reads robots.txt once per host and obeys it.
-// - Every request has a timeout. Requests to one host wait a little between them.
+// - Every request has a timeout (15 s, or longer for a slow site). Requests to one host wait a little between them.
 // - Every answer is cached, so the same URL is fetched only once per scan.
 
 export const USER_AGENT = "DiwanAgentReadyScanner/0.1 (+https://github.com/diwan-ai/agent-ready-index)";
 export const ROBOTS_TOKEN = "DiwanAgentReadyScanner";
 
-const TIMEOUT_MS = 15000;
+export const TIMEOUT_MS = 15000;
 const MAX_BYTES = 3_000_000;
 const HOST_GAP_MS = 1000;
 const RETRY_429_MS = 8000;
@@ -78,7 +78,7 @@ export function looksBlocked(status, headers, text) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function createClient({ fetchImpl = globalThis.fetch, log = () => {}, gapMs = HOST_GAP_MS, retryMs = RETRY_429_MS } = {}) {
+export function createClient({ fetchImpl = globalThis.fetch, log = () => {}, gapMs = HOST_GAP_MS, retryMs = RETRY_429_MS, timeoutMs = TIMEOUT_MS, renderImpl = null } = {}) {
   const cache = new Map();
   const robotsCache = new Map();
   const lastHit = new Map();
@@ -91,7 +91,7 @@ export function createClient({ fetchImpl = globalThis.fetch, log = () => {}, gap
     lastHit.set(u.host, Date.now());
     count++;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const res = await fetchImpl(url, {
         redirect: "follow",
@@ -158,5 +158,31 @@ export function createClient({ fetchImpl = globalThis.fetch, log = () => {}, gap
     return p;
   }
 
-  return { get, robotsFor, requestCount: () => count };
+  // Open a page in a headless browser (for docs that need JavaScript). Same rules as get():
+  // robots.txt first, the same wait between requests to one host, and a cache.
+  // Returns null when no browser is installed, so the caller keeps its static result.
+  const renderCache = new Map();
+  let renders = 0;
+  async function render(url) {
+    if (!renderImpl) return null;
+    let u;
+    try { u = new URL(url); } catch { return null; }
+    if (renderCache.has(u.href)) return renderCache.get(u.href);
+    const p = (async () => {
+      const robots = await robotsFor(u.origin);
+      if (!robotsAllows(robots.groups, ROBOTS_TOKEN, u.pathname + u.search)) return null;
+      const wait = (lastHit.get(u.host) || 0) + gapMs - Date.now();
+      if (wait > 0) await sleep(wait);
+      lastHit.set(u.host, Date.now());
+      count++;
+      renders++;
+      const r = await renderImpl(u.href, { userAgent: USER_AGENT, timeoutMs: Math.max(timeoutMs, 30000) });
+      log(`rendered ${r ? r.status : "failed"} ${u.href}`);
+      return r;
+    })();
+    renderCache.set(u.href, p);
+    return p;
+  }
+
+  return { get, robotsFor, render, requestCount: () => count, renderCount: () => renders };
 }

@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
+      # A headless browser for docs that need JavaScript (METHOD v0.2). The scan still runs without it.
+      - run: npx playwright install --with-deps chromium
       - name: Run the scanner
         run: node scripts/scan.mjs
       - id: month

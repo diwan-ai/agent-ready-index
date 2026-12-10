@@ -1,20 +1,20 @@
-// The scoring logic. It follows METHOD.md (v0.1): 7 items, 100 points.
+// The scoring logic. It follows METHOD.md (v0.2): 7 items, 100 points.
 // Every check gets a `get(url)` function, so the tests can give fake answers.
 // Rule: a point is given only with evidence (a URL that answered 200, or a registry record).
 
 import { robotsAllows } from "./http.mjs";
 
-export const METHOD_VERSION = "0.1";
+export const METHOD_VERSION = "0.2";
 export const REGISTRY = "https://registry.modelcontextprotocol.io";
 
 export const ITEMS = [
-  { id: "mcp", max: 30, en: "Official MCP server", ar: "خادم MCP رسمي" },
+  { id: "mcp", max: 30, en: "Official MCP server", ar: "خادم MCP رسمي" },        // 30 product MCP, 10 docs-only MCP
   { id: "api_docs", max: 15, en: "Public API documentation", ar: "توثيق متاح للجميع لواجهة API" },
   { id: "openapi", max: 15, en: "OpenAPI description", ar: "وصف OpenAPI" },
   { id: "llms_txt", max: 10, en: "llms.txt", ar: "llms.txt" },
   { id: "agent_readable", max: 10, en: "Agent-readable documentation", ar: "توثيق يمكن للوكلاء قراءته" },
   { id: "agent_signin", max: 10, en: "Safe agent sign-in", ar: "تسجيل دخول آمن للوكلاء" },
-  { id: "arabic", max: 10, en: "Arabic", ar: "العربية" },
+  { id: "arabic", max: 10, en: "Arabic", ar: "العربية" },                       // 10 Arabic developer docs, 5 Arabic support in the API
 ];
 
 // AI agents and crawlers we check in robots.txt for the "agent-readable" item.
@@ -81,9 +81,14 @@ export function extractLinks(text, base) {
 
 const isHtml = (r) => /text\/html/i.test(r.contentType || "") || /^\s*<(!doctype|html)/i.test(r.text || "");
 
-function item(id, points, evidence, note, status) {
+// status: "pass" (full points), "partial" (some points), "fail" (0), or "blocked".
+// kind: optional, says which rule gave the points (for example "docs-mcp"). The SCORES files use it.
+function item(id, points, evidence, note, status, kind) {
   const def = ITEMS.find((i) => i.id === id);
-  return { id, max: def.max, points, evidence: points > 0 ? evidence : null, note, status: status || (points > 0 ? "pass" : "fail") };
+  const st = status || (points >= def.max ? "pass" : points > 0 ? "partial" : "fail");
+  const out = { id, max: def.max, points, evidence: points > 0 ? evidence : null, note, status: st };
+  if (kind) out.kind = kind;
+  return out;
 }
 
 function blockedNote(r) {
@@ -128,7 +133,7 @@ export async function registryLookup(get, domains, name) {
       const why = registryMatch(server, domains);
       if (why) {
         const record = `${REGISTRY}/v0/servers/${encodeURIComponent(server.name)}/versions/latest`;
-        out.found = { name: server.name, record, why, remotes: (server.remotes || []).map((x) => x.url) };
+        out.found = { name: server.name, record, why, title: server.title || "", description: server.description || "", remotes: (server.remotes || []).map((x) => x.url) };
         return out;
       }
     }
@@ -193,29 +198,86 @@ function corpus(ctx) {
 
 // --- the 7 checks ---------------------------------------------------------
 
+// --- MCP: product or docs-only (METHOD v0.2) ------------------------------
+
+// Words that show the MCP server only serves the documentation.
+const DOCS_ONLY_RE = /(documentation only|docs only|only (covers|serves) (the )?(documentation|docs)|does not call the [\w ]{0,30}API|documentation MCP|docs MCP|\bto [\w'’ ]{0,30}(documentation|docs)\b|(fetch|search|query|read|retrieve|look up|explore)[^.]{0,60}\b(documentation|docs)\b)/i;
+// Words that show the MCP server acts on the product: account data such as orders, payments, invoices.
+const PRODUCT_RE = /((real|take|takes|taking) (real )?actions?|\b(create|creating|creates|manage|managing|manages|update|updating|cancel|refund|check|checking|pull|pulling|look up|run|runs|draft|drafting|send|sending|issue|issuing|track|tracking)\b[^.]{0,40}\b(orders?|payments?|payment links?|invoices?|bills?|transactions?|balances?|products?|stock|inventory|stores?|customers?|refunds?|records|books|expenses?|shipments?|subscriptions?|apps?)\b)/i;
+
+// Text around each MCP mention (the rest of a page is often the menu, which says nothing about the server).
+export function mcpContext(text) {
+  const t = String(text || "");
+  const parts = [];
+  for (const m of t.matchAll(/model context protocol|\bMCP\b/gi)) parts.push(t.slice(Math.max(0, m.index - 300), m.index + 400));
+  return parts.join(" … ");
+}
+
+// "product" (acts on account data), "docs" (serves the docs only) or "unclear".
+// Clear docs-only words win: a page that says "documentation only" is docs-only even if it names products.
+export function classifyMcp(text) {
+  const t = mcpContext(text).replace(/[*_`]/g, "");
+  const docs = t.match(DOCS_ONLY_RE);
+  const product = t.match(PRODUCT_RE);
+  const clear = t.match(/(documentation only|docs only|only (covers|serves) (the )?(documentation|docs)|does not call the [\w ]{0,30}API|documentation MCP|docs MCP)/i);
+  if (clear) return { kind: "docs", why: clear[0].trim() };
+  if (product) return { kind: "product", why: product[0].trim() };
+  if (docs) return { kind: "docs", why: docs[0].trim() };
+  return { kind: "unclear", why: null };
+}
+
+const mcpPoints = (kind) => (kind === "product" ? 30 : 10);
+const short = (s) => `"${String(s).replace(/\s+/g, " ").slice(0, 80)}"`;
+
+function mcpNote(where, c) {
+  if (c.kind === "product") return `${where} It acts on account data (the page says ${short(c.why)}), so it gets the full 30 points.`;
+  if (c.kind === "docs") return `${where} It only serves the documentation (the page says ${short(c.why)}), so it gets the docs-only 10 points.`;
+  return `${where} Its public description does not show that it acts on account data, so it gets the docs-only 10 points.`;
+}
+
+// Links to MCP pages on the org's domain: a link with "mcp" in its path, or an llms.txt line that talks about MCP.
+function mcpCandidates(ctx) {
+  const out = [];
+  for (const src of corpus(ctx)) {
+    for (const l of extractLinks(src.text, src.url)) {
+      if (onDomains(l, ctx.domains) && /(\bmcp\b|[-_/]mcp([-_/.]|$)|model-context-protocol)/i.test(new URL(l).pathname)) out.push(l);
+    }
+    if (!isHtml({ text: src.text })) {
+      for (const line of String(src.text).split(/\r?\n/)) {
+        if (!/\bMCP\b|model context protocol/i.test(line)) continue;
+        const m = line.match(/\]\((https?:\/\/[^)\s]+)\)/);
+        if (m && onDomains(m[1], ctx.domains)) out.push(m[1]);
+      }
+    }
+  }
+  // Markdown pages first: they have no menu text. Skip an HTML page when its .md twin is in the list.
+  const set = new Set(out);
+  return [...set].filter((l) => !set.has(l.replace(/\/?$/, ".md"))).sort((a, b) => Number(/\.md$/i.test(b)) - Number(/\.md$/i.test(a)));
+}
+
 export async function checkMcp(get, ctx) {
   const reg = await registryLookup(get, ctx.domains, ctx.target.name);
   ctx.registry = reg;
-  if (reg.found) return item("mcp", 30, reg.found.record, `Official MCP Registry record ${reg.found.name} (${reg.found.why}).`);
+  let best = null;
+  if (reg.found) {
+    const c = classifyMcp(`MCP ${reg.found.title || ""}. ${reg.found.description || ""}`);
+    best = { points: mcpPoints(c.kind), evidence: reg.found.record, kind: c.kind, note: mcpNote(`Official MCP Registry record ${reg.found.name} (${reg.found.why}).`, c) };
+    if (c.kind === "product") return item("mcp", 30, best.evidence, best.note, null, "product-mcp");
+  }
 
-  // Documented on the org's own site: a page on its domain about MCP.
-  const candidates = [];
-  for (const src of corpus(ctx)) {
-    for (const l of extractLinks(src.text, src.url)) {
-      if (onDomains(l, ctx.domains) && /(\bmcp\b|[-_/]mcp([-_/.]|$)|model-context-protocol)/i.test(new URL(l).pathname)) candidates.push(l);
-    }
-  }
-  for (const url of [...new Set(candidates)].slice(0, 3)) {
+  // Documented on the org's own site: a page on its domain about MCP. Check up to 3 pages; keep the best.
+  for (const url of mcpCandidates(ctx).slice(0, 3)) {
     const r = await get(url);
-    if (r.ok && !r.blocked && /model context protocol|\bMCP server\b/i.test(htmlToText(r.text))) {
-      const text = plain({ text: r.text });
-      ctx.mcpPage = { url, text };
-      const docsOnly = /(fetch|search|query|read|answers?)[^.]{0,80}(documentation|docs)\b|\bdocs?[- ]mcp\b|documentation mcp/i.test(text);
-      return item("mcp", 30, url, docsOnly
-        ? "MCP server documented on the organisation's own developer site. It looks like a documentation MCP server (it serves the docs; it may not act on accounts)."
-        : "MCP server documented on the organisation's own developer site.");
-    }
+    if (!(r.ok && !r.blocked)) continue;
+    const text = plain({ text: r.text });
+    if (!/model context protocol|\bMCP server\b/i.test(text)) continue;
+    const c = classifyMcp(text);
+    if (!ctx.mcpPage || c.kind === "product") ctx.mcpPage = { url, text };
+    const cand = { points: mcpPoints(c.kind), evidence: url, kind: c.kind, note: mcpNote("MCP server documented on the organisation's own developer site.", c) };
+    if (!best || cand.points > best.points) best = cand;
+    if (c.kind === "product") break;
   }
+  if (best) return item("mcp", best.points, best.evidence, best.note, null, best.kind === "product" ? "product-mcp" : "docs-mcp");
   const note = reg.blocked && !reg.checked.length ? "Could not reach the MCP Registry." : "No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site.";
   return item("mcp", 0, null, note);
 }
@@ -229,13 +291,25 @@ const URL_RE = /https?:\/\/[A-Za-z0-9.-]+\/[A-Za-z0-9_{}\-./]*[A-Za-z0-9_{}]/g;
 // An OpenAPI part pasted in a docs page: "paths": { "/v1/x": ...
 const PATHS_RE = /"paths"\s*:\s*\{\s*"(\/[A-Za-z0-9_{}\-/.]+)"/;
 
-export function findEndpoint(text, domains) {
-  const t = String(text || "");
-  // 1. An API URL with a path on the organisation's own domain.
-  for (const u of t.match(URL_RE) || []) {
+// Only rule 1 below (an API URL on the organisation's own domain). Safe to use on raw page data.
+export function findEndpointUrl(text, domains, docsHosts = []) {
+  for (const u of String(text || "").match(URL_RE) || []) {
     const h = hostOf(u);
-    if (onDomains(u, domains) && /^(api|apis|sandbox|api-[a-z]+|[a-z]+-api)\./.test(h) && new URL(u).pathname.length > 1) return u;
+    if (!onDomains(u, domains)) continue;
+    const path = new URL(u).pathname;
+    if (/^(api|apis|sandbox|api-[a-z]+|[a-z]+-api)\./.test(h) && path.length > 1) return u;
+    if (!docsHosts.includes(h) && /^\/(api|v\d+)\/[A-Za-z0-9_{}-]/.test(path)) return u;
   }
+  return null;
+}
+
+// docsHosts: hosts of the docs site. An /api/ path there is a docs page, not an endpoint.
+export function findEndpoint(text, domains, docsHosts = []) {
+  const t = String(text || "");
+  // 1. An API URL with a path on the organisation's own domain:
+  //    on an api. host, or (v0.2) a path that starts with /api/ or /v1/ on a host that is not the docs site.
+  const u = findEndpointUrl(t, domains, docsHosts);
+  if (u) return u;
   // 2. An OpenAPI part pasted in the page.
   const p = t.match(PATHS_RE);
   if (p) return `paths: ${p[1]}`;
@@ -249,31 +323,56 @@ export function findEndpoint(text, domains) {
 
 const plain = (src) => (isHtml({ text: src.text }) ? htmlToText(src.text) : src.text);
 
+// Links that look like API reference pages.
+const REF_PATH_RE = /(api-reference|\/reference\/|\/api-docs|\/apis?(\/|$)|\/api-(runner|explorer)\b|\/endpoints?\/|(^|[/-])(create|list|get|update|delete|retrieve)-)/i;
+
+// Is this page an empty shell that needs JavaScript to show its text?
+export const needsJs = (r) => !!r && r.ok && !r.blocked && isHtml(r) && htmlToText(r.text).length < 500;
+
 export async function checkApiDocs(get, ctx) {
   if (!ctx.target.developer_portal) return item("api_docs", 0, null, "No public developer portal found from the main website.");
   if (!ctx.portal.ok || ctx.portal.blocked) return item("api_docs", 0, null, `Developer portal: ${blockedNote(ctx.portal)}.`, "blocked");
+  const docsHosts = [hostOf(ctx.portal.finalUrl || ctx.target.developer_portal), hostOf(ctx.target.developer_portal)];
   const src = corpus(ctx);
   for (const s of src) {
-    const e = findEndpoint(plain(s), ctx.domains);
+    const e = findEndpoint(plain(s), ctx.domains, docsHosts);
     if (e) return item("api_docs", 15, s.url, `Public docs show real endpoints (for example "${e.slice(0, 70)}").`);
   }
   // One more try: up to 2 API reference pages linked from the docs or llms.txt.
   const refs = [];
   for (const s of src) {
     for (const l of extractLinks(s.text, s.url)) {
-      if (onDomains(l, ctx.domains) && /(api-reference|\/reference\/|\/api-docs|\/apis?\/|\/endpoints?\/|(^|[/-])(create|list|get|update|delete|retrieve)-)/i.test(new URL(l).pathname) && !ctx.pages.some((p) => p.url === l)) refs.push(l);
+      if (onDomains(l, ctx.domains) && REF_PATH_RE.test(new URL(l).pathname) && !ctx.pages.some((p) => p.url === l)) refs.push(l);
     }
   }
-  // Markdown pages (.md) first: they are made for agents and show the raw content.
   // API reference links come first, then markdown pages (.md): they show the raw content.
   const rank = (l) => { const p = new URL(l).pathname; return (/(api-reference|\/reference\/)/i.test(p) ? 2 : 0) + (/\.md$/i.test(p) ? 1 : 0); };
   const ordered = [...new Set(refs)].sort((a, b) => rank(b) - rank(a));
+  const shells = [];
   for (const ref of ordered.slice(0, 2)) {
     const r = await get(ref);
-    const e = r.ok && !r.blocked && findEndpoint(plain({ text: r.text }), ctx.domains);
+    const e = r.ok && !r.blocked && findEndpoint(plain({ text: r.text }), ctx.domains, docsHosts);
     if (e) return item("api_docs", 15, ref, `API reference shows real endpoints (for example "${e.slice(0, 70)}").`);
+    if (needsJs(r)) shells.push({ url: ref, res: r });
   }
-  return item("api_docs", 0, null, "The developer portal loads, but the scanner found no endpoint (method + path) in the pages it read without a browser.");
+
+  // v0.2: docs that need JavaScript (the page has almost no text without it).
+  // a) Open ONE such page in a headless browser and look again.
+  // b) Look in the data the page ships for JavaScript: an API URL on the organisation's own domain.
+  for (const p of ctx.pages.slice(1)) if (needsJs(p.res)) shells.unshift(p); // docs pages read in gather()
+  if (needsJs(ctx.portal)) shells.unshift({ url: ctx.portal.finalUrl || ctx.target.developer_portal, res: ctx.portal });
+  if (shells.length && ctx.render) {
+    const r = await ctx.render(shells[0].url);
+    const e = r && r.ok && findEndpoint(r.text, ctx.domains, docsHosts);
+    if (e) return item("api_docs", 15, shells[0].url, `The docs need JavaScript. Opened in a headless browser, they show real endpoints (for example "${e.slice(0, 70)}").`, null, "rendered");
+  }
+  for (const sh of shells) {
+    const e = findEndpointUrl(String(sh.res.text).replace(/\\\//g, "/"), ctx.domains, docsHosts);
+    if (e) return item("api_docs", 15, sh.url, `The docs need JavaScript. The page's own data lists real endpoints (for example "${e.slice(0, 70)}").`, null, "js-data");
+  }
+  return item("api_docs", 0, null, shells.length && ctx.render
+    ? "The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser."
+    : "The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read.");
 }
 
 export function isOpenApi(r) {
@@ -369,36 +468,86 @@ export async function checkAgentSignin(get, ctx) {
   return item("agent_signin", 0, null, "No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow.");
 }
 
+// --- Arabic (METHOD v0.2) ----------------------------------------------------
+
+// Arabic words that show a page is developer docs (not a marketing page in Arabic).
+const AR_DEV_RE = /(واجهة برمجة|واجهات برمجة|واجهة API|نقطة (?:النهاية|نهاية|الاتصال|اتصال)|نقاط (?:النهاية|الاتصال)|ويب ?هوك|مفتاح (?:API|الواجهة)|التكامل|للمطورين|للمطوّرين|المطورين|المطوّرين|طلب (?:GET|POST))/;
+// Words that show the API (or MCP server) supports Arabic: Arabic responses, an "ar" locale, Arabic fields or texts.
+const AR_SUPPORT_RE = /(accept-language[\s\S]{0,400}\b(arabic|ar)\b|\b(arabic|ar)\b[\s\S]{0,400}accept-language|\b(supports?|supported|available in|in both)\b[^.\n]{0,40}\barabic\b|\barabic\s+(and|&|or)\s+english\b|\benglish\s+(and|&|or)\s+arabic\b|\b(locale|lang|language)\b[^.\n]{0,30}["'`]ar(-[A-Z]{2})?["'`]|\b[a-z]+_ar\b[^.\n]{0,40}\barabic\b)/i;
+// llms.txt lines worth opening to look for Arabic support.
+const AR_HINT_RE = /(arabic|accept-language|multi-?lang|locali[sz]|translation|عربي)/i;
+
+const arDocsPage = (html) => {
+  const text = htmlToText(html);
+  return { ar: arabicCount(text), dev: AR_DEV_RE.test(text) };
+};
+// Long runs of "key": value pairs are site settings shipped in the page (for example a language menu), not docs text.
+const JSON_RUN_RE = /(?:"[^"\n]{0,80}"\s*:\s*(?:"[^"\n]*"|[\d.]+|true|false|null|[[{])[\s,\]}]*){8,}/g;
+export const arabicSupport = (text) => {
+  // Minified pairs ("language":"ar", no space) are also page data; docs examples are usually written with a space.
+  const m = String(text || "").replace(JSON_RUN_RE, " ").replace(/"[\w-]+":"[^"\n]*"/g, " ").replace(/\*\*|__/g, "").match(AR_SUPPORT_RE);
+  return m ? m[0].replace(/\s+/g, " ").slice(0, 80) : null;
+};
+
 export async function checkArabic(get, ctx) {
   if (!ctx.target.developer_portal) return item("arabic", 0, null, "No public developer portal found, so no Arabic developer docs to check.");
   if (!ctx.portal.ok || ctx.portal.blocked) return item("arabic", 0, null, `Developer portal: ${blockedNote(ctx.portal)}.`, "blocked");
+  const portalUrl = ctx.portal.finalUrl || ctx.target.developer_portal;
+  const portalOrigin = new URL(ctx.target.developer_portal).origin;
+
+  // 1. Arabic developer docs (10 points): a docs page with lang="ar", Arabic text and developer words.
   for (const p of ctx.pages) {
-    const ar = arabicCount(htmlToText(p.res.text));
-    if (/<html[^>]*\blang=["']?ar/i.test(p.res.text) && ar >= 200) return item("arabic", 10, p.url, `The docs page is in Arabic (lang="ar", ${ar} Arabic letters).`);
+    const d = arDocsPage(p.res.text);
+    if (/<html[^>]*\blang=["']?ar/i.test(p.res.text) && d.ar >= 200 && d.dev) return item("arabic", 10, p.url, `The docs page is in Arabic (lang="ar", ${d.ar} Arabic letters).`, null, "arabic-docs");
   }
-  // Look for an Arabic version: hreflang="ar", or a link with /ar/ or ?lang=ar on the portal host.
-  const host = hostOf(ctx.portal.finalUrl || ctx.target.developer_portal);
+  // An Arabic version: hreflang="ar", a link with /ar/ or ?lang=ar on the portal host, or the /ar/ path of the portal.
+  const host = hostOf(portalUrl);
   const cands = [];
   const html = ctx.portal.text;
   for (const m of html.matchAll(/<link[^>]+hreflang=["']ar[^"']*["'][^>]*>/gi)) {
     const h = m[0].match(/href=["']([^"']+)["']/i);
-    if (h) cands.push(new URL(h[1], ctx.portal.finalUrl).href);
+    if (h) cands.push(new URL(h[1], portalUrl).href);
   }
-  for (const l of extractLinks(html, ctx.portal.finalUrl || ctx.target.developer_portal)) {
+  for (const l of extractLinks(html, portalUrl)) {
     const u = new URL(l);
     if (u.host === host && (/(^|\/)ar([-_][a-z]{2})?(\/|$)/i.test(u.pathname) || /[?&](lang|locale)=ar/i.test(u.search))) cands.push(l);
   }
-  for (const url of [...new Set(cands)].slice(0, 2)) {
+  cands.push(`${new URL(portalUrl).origin}/ar/`);
+  let arMarketing = null;
+  for (const url of [...new Set(cands)].slice(0, 3)) {
     const r = await get(url);
-    const ar = r.ok && !r.blocked ? arabicCount(htmlToText(r.text)) : 0;
-    if (ar >= 200) return item("arabic", 10, url, `An Arabic version of the developer docs exists (${ar} Arabic letters).`);
+    if (!(r.ok && !r.blocked) || !isHtml(r)) continue;
+    const d = arDocsPage(r.text);
+    if (d.ar >= 200 && d.dev) return item("arabic", 10, r.finalUrl || url, `An Arabic version of the developer docs exists (${d.ar} Arabic letters).`, null, "arabic-docs");
+    if (d.ar >= 200) arMarketing = r.finalUrl || url;
   }
   // The portal's llms.txt (not the marketing website's) with Arabic text.
-  const portalOrigin = new URL(ctx.target.developer_portal).origin;
   for (const l of ctx.llms) {
-    if (l.url.startsWith(portalOrigin + "/") && validLlms(l.res) && arabicCount(l.res.text) >= 200) return item("arabic", 10, l.url, "The developer portal's llms.txt has Arabic content.");
+    if (l.url.startsWith(portalOrigin + "/") && validLlms(l.res) && arabicCount(l.res.text) >= 200) return item("arabic", 10, l.url, "The developer portal's llms.txt has Arabic content.", null, "arabic-docs");
   }
-  return item("arabic", 0, null, "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).");
+
+  // 2. Arabic support in the API or MCP server, shown in the docs (5 points).
+  for (const src of corpus(ctx)) {
+    const why = arabicSupport(plain(src));
+    if (why && !src.url.endsWith("/llms.txt")) return item("arabic", 5, src.url, `No Arabic developer docs, but the docs show the API supports Arabic ("${why}").`, null, "arabic-support");
+  }
+  const hints = [];
+  for (const l of ctx.llms) {
+    if (!validLlms(l.res)) continue;
+    for (const line of String(l.res.text).split(/\r?\n/)) {
+      const m = line.match(/\]\((https?:\/\/[^)\s]+)\)/);
+      // Only developer docs pages (on the portal's host), not the marketing website.
+      if (m && AR_HINT_RE.test(line) && hostOf(m[1]) === host) hints.push({ url: m[1], rank: /accept-language|multi-?lang/i.test(line) ? 2 : /arabic|عربي/i.test(line) ? 1 : 0 });
+    }
+  }
+  hints.sort((a, b) => b.rank - a.rank);
+  for (const h of [...new Map(hints.map((x) => [x.url, x])).values()].slice(0, 2)) {
+    const r = await get(h.url);
+    const why = r.ok && !r.blocked ? arabicSupport(plain({ text: r.text })) : null;
+    if (why) return item("arabic", 5, h.url, `No Arabic developer docs, but the docs show the API supports Arabic ("${why}").`, null, "arabic-support");
+  }
+  const extra = arMarketing ? ` An Arabic page exists (${arMarketing}), but it is not developer docs.` : "";
+  return item("arabic", 0, null, `No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.${extra}`);
 }
 
 // --- one organisation -----------------------------------------------------
@@ -414,6 +563,7 @@ export async function scanOrg(target, client) {
   }
   const { get, robotsFor } = client;
   const ctx = await gather(get, target);
+  ctx.render = client.render || null; // a headless browser, or null
   const items = [];
   items.push(await checkMcp(get, ctx));
   items.push(await checkApiDocs(get, ctx));

@@ -1,14 +1,16 @@
 // Tests for the scoring logic, with fake HTTP answers (no network).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRobots, robotsAllows, looksBlocked } from "../scripts/lib/http.mjs";
+import { parseRobots, robotsAllows, looksBlocked, createClient } from "../scripts/lib/http.mjs";
 import {
   scanOrg, levelFor, findEndpoint, registrableDomain, registryMatch, isOpenApi, reverseDomain, REGISTRY,
+  classifyMcp, arabicSupport, METHOD_VERSION,
 } from "../scripts/lib/score.mjs";
 import { renderEn, renderAr } from "../scripts/lib/render.mjs";
 
 // A fake client: `pages` maps URL -> { status, text, contentType }. Missing URLs answer 404.
-function fakeClient(pages, robots = {}) {
+// `rendered` maps URL -> { text, links } for the fake headless browser (only when given).
+function fakeClient(pages, robots = {}, rendered = null) {
   const seen = [];
   const get = async (url) => {
     seen.push(url);
@@ -21,7 +23,14 @@ function fakeClient(pages, robots = {}) {
     };
   };
   const robotsFor = async (origin) => ({ groups: parseRobots(robots[origin] || "") });
-  return { get, robotsFor, seen };
+  const renderedSeen = [];
+  const render = rendered && (async (url) => {
+    renderedSeen.push(url);
+    const p = rendered[url];
+    if (!p) return { url, finalUrl: url, status: 404, ok: false, text: "", links: [], rendered: true };
+    return { url, finalUrl: url, status: 200, ok: true, text: p.text || "", links: p.links || [], rendered: true };
+  });
+  return { get, robotsFor, render, seen, renderedSeen };
 }
 
 const emptyRegistry = { text: JSON.stringify({ servers: [], metadata: { count: 0 } }), contentType: "application/json" };
@@ -104,13 +113,13 @@ test("an org with nothing gets 0 and no evidence", async () => {
 
 test("full marks when every signal is present, each with evidence", async () => {
   const pages = basePages({
-    [reg("sa.acme")]: { text: JSON.stringify({ servers: [{ server: { name: "sa.acme/mcp", remotes: [{ url: "https://mcp.acme.sa/mcp" }] } }] }), contentType: "application/json" },
+    [reg("sa.acme")]: { text: JSON.stringify({ servers: [{ server: { name: "sa.acme/mcp", description: "Manage your Acme payments and refunds from any AI app.", remotes: [{ url: "https://mcp.acme.sa/mcp" }] } }] }), contentType: "application/json" },
     "https://docs.acme.sa/": {
       text: `<html lang="en"><head><link rel="alternate" hreflang="ar" href="https://docs.acme.sa/ar/"></head><body>
         <p>${longText}</p><p>POST /v1/payments creates a payment.</p>
         <a href="/openapi.json">OpenAPI</a></body></html>`,
     },
-    "https://docs.acme.sa/ar/": { text: `<html lang="ar"><body>${"وثائق واجهة برمجة التطبيقات ".repeat(20)}</body></html>` },
+    "https://docs.acme.sa/ar/": { text: `<html lang="ar"><body>${"وثائق واجهة برمجة التطبيقات للمطوّرين ".repeat(20)}</body></html>` },
     "https://docs.acme.sa/openapi.json": { text: JSON.stringify({ openapi: "3.1.0", paths: { "/v1/payments": {} } }), contentType: "application/json" },
     "https://docs.acme.sa/llms.txt": { text: "# Acme\n\n> Payments API\n", contentType: "text/plain" },
     "https://mcp.acme.sa/.well-known/oauth-authorization-server": { text: JSON.stringify({ authorization_endpoint: "https://mcp.acme.sa/authorize" }), contentType: "application/json" },
@@ -128,11 +137,12 @@ test("full marks when every signal is present, each with evidence", async () => 
 test("MCP documented on the org's own docs counts; on another domain it does not", async () => {
   const pages = basePages({
     "https://docs.acme.sa/": { text: `<html><body><p>${longText}</p><a href="/ai/mcp">MCP</a><a href="https://other.com/mcp">x</a></body></html>` },
-    "https://docs.acme.sa/ai/mcp": { text: "<html><body>The Acme MCP server uses the Model Context Protocol. Sign in with OAuth.</body></html>" },
+    "https://docs.acme.sa/ai/mcp": { text: "<html><body>The Acme MCP server uses the Model Context Protocol. Your agent can create payment links and check balances. Sign in with OAuth.</body></html>" },
   });
   const r = await scanOrg(target, fakeClient(pages));
   const mcp = r.items.find((i) => i.id === "mcp");
   assert.equal(mcp.points, 30);
+  assert.equal(mcp.kind, "product-mcp");
   assert.equal(mcp.evidence, "https://docs.acme.sa/ai/mcp");
   const signin = r.items.find((i) => i.id === "agent_signin");
   assert.equal(signin.points, 10);
@@ -193,4 +203,176 @@ test("the SCORES files render in both languages", async () => {
   assert.match(ar, /^<div dir="rtl">/);
   assert.match(ar, /كيف يفحص الماسح/);
   assert.match(ar, /<\/div>\s*$/);
+});
+
+// --- METHOD v0.2 ------------------------------------------------------------
+
+test("method version is 0.2", () => {
+  assert.equal(METHOD_VERSION, "0.2");
+});
+
+test("MCP kind: product, docs-only or unclear", () => {
+  // Real wording seen on 2026-12-10 (shortened).
+  assert.equal(classifyMcp("MCP Salla. Run your Salla store from any AI app: orders, sales, stock, products, prices and store design.").kind, "product");
+  assert.equal(classifyMcp("The Paymob MCP server lets AI agents take real actions on your Paymob account: creating payment links, checking balances.").kind, "product");
+  assert.equal(classifyMcp("The Partners MCP is a remote HTTP server that gives your agent real actions on the Salla Partners Portal.").kind, "product");
+  assert.equal(classifyMcp("# Our custom MCP server\nPartners can connect to our MCP server to fetch this API documentation and get answers.").kind, "docs");
+  assert.equal(classifyMcp("Connect your AI development tool to Lean's documentation. The Model Context Protocol (MCP) lets AI tools access external sources. Lean's documentation MCP gives your tool a way to retrieve documentation.").kind, "docs");
+  // Clear "documentation only" wins, even when payments are named.
+  assert.equal(classifyMcp("## MCP server\nSearch and read the docs. This MCP server covers the **documentation** only. It does not call the Tabby API or move money, so you cannot create payments with it.").kind, "docs");
+  assert.equal(classifyMcp("We have an MCP server. Contact us.").kind, "unclear");
+});
+
+test("a docs-only MCP page gets 10 of 30, marked partial, with evidence", async () => {
+  const pages = basePages({
+    "https://docs.acme.sa/": { text: `<html><body><p>${longText}</p><a href="/ai/docs-mcp">MCP</a></body></html>` },
+    "https://docs.acme.sa/ai/docs-mcp": { text: "<html><body>Our MCP server lets your AI tool search the Acme documentation. It uses the Model Context Protocol.</body></html>" },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  const mcp = r.items.find((i) => i.id === "mcp");
+  assert.equal(mcp.points, 10);
+  assert.equal(mcp.status, "partial");
+  assert.equal(mcp.kind, "docs-mcp");
+  assert.equal(mcp.evidence, "https://docs.acme.sa/ai/docs-mcp");
+  assert.match(mcp.note, /docs-only 10 points/);
+});
+
+test("a registry record with no product words gets 10, but a product MCP page on the org's site gets 30", async () => {
+  const pages = basePages({
+    [reg("sa.acme")]: { text: JSON.stringify({ servers: [{ server: { name: "sa.acme/docs", description: "Acme docs." } }] }), contentType: "application/json" },
+    "https://docs.acme.sa/llms.txt": { text: "# Acme\n\n- [Connect AI](https://docs.acme.sa/ai/connect.md): Use the hosted MCP server with Claude.\n", contentType: "text/plain" },
+    "https://docs.acme.sa/ai/connect.md": { text: "# Connect AI\n\nThe Acme MCP server lets your assistant manage orders and issue refunds for your store.", contentType: "text/markdown" },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  const mcp = r.items.find((i) => i.id === "mcp");
+  assert.equal(mcp.points, 30, mcp.note);
+  assert.equal(mcp.evidence, "https://docs.acme.sa/ai/connect.md");
+
+  // Without the page, the registry record alone gives 10.
+  delete pages["https://docs.acme.sa/ai/connect.md"];
+  const r2 = await scanOrg(target, fakeClient(pages));
+  const mcp2 = r2.items.find((i) => i.id === "mcp");
+  assert.equal(mcp2.points, 10);
+  assert.match(mcp2.evidence, /\/v0\/servers\/sa\.acme%2Fdocs\/versions\/latest$/);
+});
+
+test("endpoints v0.2: /api/ or /v1/ paths on the org's domain count, but not on the docs host", () => {
+  assert.equal(findEndpoint("POST https://accept.acme.sa/v1/intention/", ["acme.sa"], ["docs.acme.sa"]), "https://accept.acme.sa/v1/intention");
+  assert.equal(findEndpoint("See https://docs.acme.sa/api/overview", ["acme.sa"], ["docs.acme.sa"]), null);
+  assert.equal(findEndpoint("See https://accept.other.com/v1/x", ["acme.sa"], ["docs.acme.sa"]), null);
+});
+
+test("docs that need JavaScript: ONE page opened in a headless browser can show the endpoint", async () => {
+  const shell = '<html lang="en"><body><div id="app"></div><script>window.x=1</script></body></html>';
+  const pages = basePages({ "https://docs.acme.sa/": { text: shell } });
+  const rendered = { "https://docs.acme.sa/": { text: "Create Intention\nPOST\nhttps://accept.acme.sa/v1/intention/\nBody: amount, currency" } };
+  const client = fakeClient(pages, {}, rendered);
+  const r = await scanOrg(target, client);
+  const api = r.items.find((i) => i.id === "api_docs");
+  assert.equal(api.points, 15, api.note);
+  assert.equal(api.kind, "rendered");
+  assert.equal(api.evidence, "https://docs.acme.sa/");
+  assert.deepEqual(client.renderedSeen, ["https://docs.acme.sa/"]);
+  // Agent-readable still needs text WITHOUT a browser: rendering never gives that item.
+  assert.equal(r.items.find((i) => i.id === "agent_readable").points, 0);
+
+  // No browser installed: the same docs get 0 for API docs.
+  const r2 = await scanOrg(target, fakeClient(pages));
+  assert.equal(r2.items.find((i) => i.id === "api_docs").points, 0);
+});
+
+test("a docs page with content never goes to the browser", async () => {
+  const client = fakeClient(basePages(), {}, {});
+  await scanOrg(target, client);
+  assert.deepEqual(client.renderedSeen, []);
+});
+
+test("docs that need JavaScript: an API URL in the page's own data counts (an explorer page)", async () => {
+  const explorer = '<html><head><title>API Explorer</title></head><body><div id="root"></div><script>self.data={"url":"https:\\/\\/accept.acme.sa\\/api\\/acceptance\\/payments","method":"POST"}</script></body></html>';
+  const pages = basePages({
+    "https://docs.acme.sa/": { text: `<html><body><p>${longText}</p><a href="/api-runner/acme">API explorer</a></body></html>` },
+    "https://docs.acme.sa/api-runner/acme": { text: explorer },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  const api = r.items.find((i) => i.id === "api_docs");
+  assert.equal(api.points, 15, api.note);
+  assert.equal(api.kind, "js-data");
+  assert.equal(api.evidence, "https://docs.acme.sa/api-runner/acme");
+  assert.match(api.note, /accept\.acme\.sa\/api\/acceptance\/payments/);
+});
+
+test("Arabic support words", () => {
+  assert.ok(arabicSupport("By default, Accept-Language header is set to the Arabic language, with an iso_code of ar."));
+  assert.ok(arabicSupport("Reference translations for **Arabic** and **English** languages"));
+  assert.ok(arabicSupport('Set "locale": "ar" to show the checkout in Arabic.'));
+  assert.equal(arabicSupport("We sell in Saudi Arabia and the UAE."), null);
+  assert.equal(arabicSupport("Our API supports English."), null);
+});
+
+test("Arabic: an Arabic marketing page at /ar/ does not count; Arabic docs at /ar/ get 10", async () => {
+  const marketing = `<html lang="ar"><body>${"حقّق مبيعات أكثر مع متجرك اليوم ".repeat(20)}</body></html>`;
+  const r = await scanOrg(target, fakeClient(basePages({ "https://docs.acme.sa/ar/": { text: marketing } })));
+  const ar = r.items.find((i) => i.id === "arabic");
+  assert.equal(ar.points, 0);
+  assert.match(ar.note, /not developer docs/);
+
+  const docs = `<html lang="ar"><body>${"استخدم واجهة برمجة التطبيقات لإنشاء عملية دفع. ".repeat(20)}</body></html>`;
+  const r2 = await scanOrg(target, fakeClient(basePages({ "https://docs.acme.sa/ar/": { text: docs } })));
+  const ar2 = r2.items.find((i) => i.id === "arabic");
+  assert.equal(ar2.points, 10);
+  assert.equal(ar2.kind, "arabic-docs");
+  assert.equal(ar2.evidence, "https://docs.acme.sa/ar/");
+});
+
+test("Arabic: docs that show Arabic support in the API get 5 of 10, with the page as evidence", async () => {
+  const pages = basePages({
+    "https://docs.acme.sa/llms.txt": { text: "# Acme\n\n- [Languages](https://docs.acme.sa/multi-lang.md): The API supports multi-language responses with Accept-Language.\n", contentType: "text/plain" },
+    "https://docs.acme.sa/multi-lang.md": { text: "# Languages\n\nBy default, the Accept-Language header is set to Arabic (`ar`).", contentType: "text/markdown" },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  const ar = r.items.find((i) => i.id === "arabic");
+  assert.equal(ar.points, 5);
+  assert.equal(ar.status, "partial");
+  assert.equal(ar.kind, "arabic-support");
+  assert.equal(ar.evidence, "https://docs.acme.sa/multi-lang.md");
+});
+
+test("the client's render() obeys robots.txt and has a timeout option", async () => {
+  const fetchImpl = async (url) => ({
+    status: 200, url, headers: new Map([["content-type", "text/plain"]]),
+    text: async () => (url.endsWith("/robots.txt") ? "User-agent: *\nDisallow: /private\n" : "ok"),
+  });
+  const seen = [];
+  const renderImpl = async (url, opts) => { seen.push([url, opts.timeoutMs]); return { url, ok: true, text: "x", links: [] }; };
+  const c = createClient({ fetchImpl, gapMs: 0, timeoutMs: 60000, renderImpl });
+  assert.equal(await c.render("https://docs.acme.sa/private/x"), null);
+  assert.ok(await c.render("https://docs.acme.sa/open"));
+  assert.deepEqual(seen, [["https://docs.acme.sa/open", 60000]]);
+  assert.equal(c.renderCount(), 1);
+  // No browser: render() gives null.
+  assert.equal(await createClient({ fetchImpl, gapMs: 0 }).render("https://docs.acme.sa/open"), null);
+});
+
+test("Arabic support: a language menu in the page's settings data does not count", () => {
+  const settings = '{"navigation":{"languages":[{"language":"en","default":true,"href":"intro"},{"language":"ar","href":"ar/toolkit"}]},"a":"b","c":"d","e":"f","g":"h","i":"j","k":"l"}';
+  assert.equal(arabicSupport(settings), null);
+  assert.ok(arabicSupport('Send {"locale": "ar"} to get Arabic messages.'));
+});
+
+test("Arabic support: an llms.txt link to the marketing website does not count", async () => {
+  const pages = basePages({
+    "https://acme.sa/llms.txt": { text: "# Acme\n\n- [Acme](https://acme.sa/en): Invoices in Arabic and English.\n", contentType: "text/plain" },
+    "https://acme.sa/en": { text: "<html><body>Invoices in Arabic and English.</body></html>" },
+  });
+  const r = await scanOrg(target, fakeClient(pages));
+  assert.equal(r.items.find((i) => i.id === "arabic").points, 0);
+});
+
+test("Arabic support: a minified \"language\":\"ar\" pair is page data, not docs", () => {
+  assert.equal(arabicSupport('x {"language":"ar","pages":[{"title":"ar"}]} y'), null);
+});
+
+test("MCP: menu words next to a docs MCP do not make it a product MCP", () => {
+  const page = "Use Lean docs with AI and MCP Getting Started Creating a Payment Destination Working with Payment Sources Connect your AI tool. The Model Context Protocol (MCP) lets AI tools access external sources. Lean's documentation MCP gives your tool a way to retrieve documentation.";
+  assert.equal(classifyMcp(page).kind, "docs");
 });

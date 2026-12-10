@@ -7,6 +7,7 @@
 #                     organisation's own domain. Left out when we did not find one.
 #   portal_vendor_host: true   the portal is hosted on a vendor's domain. Then only the exact portal host
 #                     counts as the organisation's, not the whole vendor domain.
+#   timeout_seconds   a longer timeout for a slow site (the default is 15 seconds).
 #   note / note_ar    why an organisation is not scanned, or a short fact about the scan (English / Arabic).
 - name: Salla
   sector: e-commerce
@@ -100,8 +101,11 @@
 - name: Emirates NBD
   sector: banking
   country: AE
-  note: Not scanned. The website (emiratesnbd.com) shows a Cloudflare bot check to automated clients, so we could not load it to confirm the website and find a developer portal.
-  note_ar: لم تُفحص. يعرض موقع emiratesnbd.com فحص Cloudflare للبرامج الآلية، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.
+  website: https://www.emiratesnbd.com/   # shows a Cloudflare bot check to automated clients (checked again 2026-12-10)
+  developer_portal: https://apisouq.emiratesnbd.com/   # "API Souq", on emiratesnbd.com; launch news on emiratesnbd.com/en/media-center
+  timeout_seconds: 60
+  note: The main website shows a Cloudflare bot check to automated clients, also with a 60-second timeout and a headless browser (2026-12-10). The developer portal API Souq (on emiratesnbd.com) loads, but its public page shows no API docs, and it asks developers to register.
+  note_ar: يعرض الموقع الرئيسي فحص Cloudflare للتحقق من الزيارات الآلية عند الوصول إليه بأدوات آلية، حتى مع مهلة انتظار قدرها 60 ثانية ومتصفح بلا واجهة رسومية (2026-12-10). تُحمَّل بوابة المطوّرين API Souq على نطاق emiratesnbd.com، لكن صفحتها المتاحة للجميع لا تعرض توثيقًا لواجهة برمجة التطبيقات (API)، وتطلب من المطوّرين التسجيل.
 - name: Careem
   sector: consumer
   country: AE
@@ -111,5 +115,5 @@
 - name: noon
   sector: consumer
   country: AE
-  note: Not scanned. The website (noon.com) did not answer automated clients (timeout), so we could not load it to confirm the website and find a developer portal.
-  note_ar: لم تُفحص. لم يستجب موقع noon.com للبرامج الآلية (انتهت المهلة)، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.
+  note: Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
+  note_ar: لم يُفحص. يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية. أُعيد التحقق في 2026-12-10. لم نجد بوابة مطوّرين متاحة للجميع على نطاق استطعنا إثبات ملكيته لـ noon.

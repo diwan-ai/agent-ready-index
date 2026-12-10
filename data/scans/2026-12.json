@@ -1,7 +1,7 @@
 {
   "scan": "2026-12",
   "date": "2026-12-10",
-  "method_version": "0.1",
+  "method_version": "0.2",
   "user_agent": "DiwanAgentReadyScanner/0.1 (+https://github.com/diwan-ai/agent-ready-index)",
   "orgs": [
     {
@@ -14,11 +14,11 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 75,
+      "score": 80,
       "level": {
-        "id": "on-the-way",
-        "en": "On the way",
-        "ar": "في طريقه للجاهزية"
+        "id": "agent-ready",
+        "en": "Agent-ready",
+        "ar": "جاهز للوكلاء"
       },
       "items": [
         {
@@ -26,8 +26,9 @@
           "max": 30,
           "points": 30,
           "evidence": "https://registry.modelcontextprotocol.io/v0/servers/dev.salla%2Fmerchant/versions/latest",
-          "note": "Official MCP Registry record dev.salla/merchant (name space dev.salla belongs to salla.dev).",
-          "status": "pass"
+          "note": "Official MCP Registry record dev.salla/merchant (name space dev.salla belongs to salla.dev). It acts on account data (the page says \"Run your Salla store from any AI app: orders\"), so it gets the full 30 points.",
+          "status": "pass",
+          "kind": "product-mcp"
         },
         {
           "id": "api_docs",
@@ -72,13 +73,14 @@
         {
           "id": "arabic",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
-          "status": "fail"
+          "points": 5,
+          "evidence": "https://docs.salla.dev/multi-lang-support.md",
+          "note": "No Arabic developer docs, but the docs show the API supports Arabic (\"Accept-Language, a request HTTP header, advertises which languages the merchant \").",
+          "status": "partial",
+          "kind": "arabic-support"
         }
       ],
-      "requests": 17
+      "requests": 19
     },
     {
       "name": "Zid",
@@ -90,7 +92,7 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 75,
+      "score": 60,
       "level": {
         "id": "on-the-way",
         "en": "On the way",
@@ -100,10 +102,11 @@
         {
           "id": "mcp",
           "max": 30,
-          "points": 30,
+          "points": 10,
           "evidence": "https://docs.zid.sa/our-custom-mcp-server-1363315m0.md",
-          "note": "MCP server documented on the organisation's own developer site. It looks like a documentation MCP server (it serves the docs; it may not act on accounts).",
-          "status": "pass"
+          "note": "MCP server documented on the organisation's own developer site. It only serves the documentation (the page says \"to fetch this API documentation\"), so it gets the docs-only 10 points.",
+          "status": "partial",
+          "kind": "docs-mcp"
         },
         {
           "id": "api_docs",
@@ -148,13 +151,14 @@
         {
           "id": "arabic",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
-          "status": "fail"
+          "points": 5,
+          "evidence": "https://docs.zid.sa/get-attribute-presets.md",
+          "note": "No Arabic developer docs, but the docs show the API supports Arabic (\"in both Arabic\").",
+          "status": "partial",
+          "kind": "arabic-support"
         }
       ],
-      "requests": 18
+      "requests": 20
     },
     {
       "name": "Tamara",
@@ -226,11 +230,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 18
+      "requests": 19
     },
     {
       "name": "Tabby",
@@ -242,7 +246,7 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 50,
+      "score": 60,
       "level": {
         "id": "on-the-way",
         "en": "On the way",
@@ -252,10 +256,11 @@
         {
           "id": "mcp",
           "max": 30,
-          "points": 0,
-          "evidence": null,
-          "note": "No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site.",
-          "status": "fail"
+          "points": 10,
+          "evidence": "https://docs.tabby.ai/introduction/ai-tools.md",
+          "note": "MCP server documented on the organisation's own developer site. It only serves the documentation (the page says \"documentation only\"), so it gets the docs-only 10 points.",
+          "status": "partial",
+          "kind": "docs-mcp"
         },
         {
           "id": "api_docs",
@@ -286,7 +291,7 @@
           "max": 10,
           "points": 10,
           "evidence": "https://docs.tabby.ai/",
-          "note": "Docs load without a browser (51145 characters of text) and robots.txt does not block AI agents.",
+          "note": "Docs load without a browser (51280 characters of text) and robots.txt does not block AI agents.",
           "status": "pass"
         },
         {
@@ -302,11 +307,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://docs.tabby.ai/ar/marketing/toolkit), but it is not developer docs.",
           "status": "fail"
         }
       ],
-      "requests": 19
+      "requests": 22
     },
     {
       "name": "Moyasar",
@@ -318,7 +323,7 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 50,
+      "score": 55,
       "level": {
         "id": "on-the-way",
         "en": "On the way",
@@ -376,13 +381,14 @@
         {
           "id": "arabic",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
-          "status": "fail"
+          "points": 5,
+          "evidence": "https://docs.moyasar.com/docs/guides/references/form-configuration/translations.md",
+          "note": "No Arabic developer docs, but the docs show the API supports Arabic (\"Arabic and English\").",
+          "status": "partial",
+          "kind": "arabic-support"
         }
       ],
-      "requests": 13
+      "requests": 15
     },
     {
       "name": "HyperPay",
@@ -454,11 +460,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 17
+      "requests": 18
     },
     {
       "name": "Tap Payments",
@@ -530,11 +536,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 17
+      "requests": 19
     },
     {
       "name": "Paymob",
@@ -546,7 +552,7 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 50,
+      "score": 65,
       "level": {
         "id": "on-the-way",
         "en": "On the way",
@@ -558,16 +564,18 @@
           "max": 30,
           "points": 30,
           "evidence": "https://developers.paymob.com/paymob-docs/ai-solutions/model-context-protocol-mcp",
-          "note": "MCP server documented on the organisation's own developer site.",
-          "status": "pass"
+          "note": "MCP server documented on the organisation's own developer site. It acts on account data (the page says \"manage Paymob payments\"), so it gets the full 30 points.",
+          "status": "pass",
+          "kind": "product-mcp"
         },
         {
           "id": "api_docs",
           "max": 15,
-          "points": 0,
-          "evidence": null,
-          "note": "The developer portal loads, but the scanner found no endpoint (method + path) in the pages it read without a browser.",
-          "status": "fail"
+          "points": 15,
+          "evidence": "https://developers.paymob.com/api-runner/paymob-solutions-s-a-e/paymob-docs",
+          "note": "The docs need JavaScript. The page's own data lists real endpoints (for example \"https://accept.paymob.com/api/acceptance/post_pay\").",
+          "status": "pass",
+          "kind": "js-data"
         },
         {
           "id": "openapi",
@@ -606,11 +614,12 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 18
+      "requests": 20,
+      "rendered_pages": 1
     },
     {
       "name": "Fawry",
@@ -698,20 +707,21 @@
       "note_ar": null,
       "status": "scanned",
       "blocked": [],
-      "score": 65,
+      "score": 45,
       "level": {
-        "id": "on-the-way",
-        "en": "On the way",
-        "ar": "في طريقه للجاهزية"
+        "id": "early",
+        "en": "Early",
+        "ar": "في مرحلة مبكرة"
       },
       "items": [
         {
           "id": "mcp",
           "max": 30,
-          "points": 30,
-          "evidence": "https://docs.leantech.me/docs/use-lean-docs-with-ai-and-mcp",
-          "note": "MCP server documented on the organisation's own developer site. It looks like a documentation MCP server (it serves the docs; it may not act on accounts).",
-          "status": "pass"
+          "points": 10,
+          "evidence": "https://docs.leantech.me/docs/use-lean-docs-with-ai-and-mcp.md",
+          "note": "MCP server documented on the organisation's own developer site. It only serves the documentation (the page says \"documentation MCP\"), so it gets the docs-only 10 points.",
+          "status": "partial",
+          "kind": "docs-mcp"
         },
         {
           "id": "api_docs",
@@ -758,11 +768,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 18
+      "requests": 19
     },
     {
       "name": "Tarabut",
@@ -1004,11 +1014,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 14
+      "requests": 15
     },
     {
       "name": "Wafeq",
@@ -1032,8 +1042,9 @@
           "max": 30,
           "points": 30,
           "evidence": "https://docs.wafeq.com/accounting/mcp",
-          "note": "MCP server documented on the organisation's own developer site.",
-          "status": "pass"
+          "note": "MCP server documented on the organisation's own developer site. It acts on account data (the page says \"draft a bill\"), so it gets the full 30 points.",
+          "status": "pass",
+          "kind": "product-mcp"
         },
         {
           "id": "api_docs",
@@ -1080,11 +1091,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 16
+      "requests": 17
     },
     {
       "name": "Unifonic",
@@ -1156,11 +1167,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "No Arabic version of the developer docs found (no lang=\"ar\" page and no Arabic link on the portal).",
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
           "status": "fail"
         }
       ],
-      "requests": 15
+      "requests": 16
     },
     {
       "name": "stc",
@@ -1318,16 +1329,84 @@
       "name": "Emirates NBD",
       "sector": "banking",
       "country": "AE",
-      "website": null,
-      "developer_portal": null,
-      "note": "Not scanned. The website (emiratesnbd.com) shows a Cloudflare bot check to automated clients, so we could not load it to confirm the website and find a developer portal.",
-      "note_ar": "لم تُفحص. يعرض موقع emiratesnbd.com فحص Cloudflare للبرامج الآلية، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.",
-      "status": "not-scanned",
-      "blocked": [],
+      "website": "https://www.emiratesnbd.com/",
+      "developer_portal": "https://apisouq.emiratesnbd.com/",
+      "note": "The main website shows a Cloudflare bot check to automated clients, also with a 60-second timeout and a headless browser (2026-12-10). The developer portal API Souq (on emiratesnbd.com) loads, but its public page shows no API docs, and it asks developers to register.",
+      "note_ar": "يعرض الموقع الرئيسي فحص Cloudflare للتحقق من الزيارات الآلية عند الوصول إليه بأدوات آلية، حتى مع مهلة انتظار قدرها 60 ثانية ومتصفح بلا واجهة رسومية (2026-12-10). تُحمَّل بوابة المطوّرين API Souq على نطاق emiratesnbd.com، لكن صفحتها المتاحة للجميع لا تعرض توثيقًا لواجهة برمجة التطبيقات (API)، وتطلب من المطوّرين التسجيل.",
+      "status": "partly-blocked",
+      "blocked": [
+        {
+          "page": "website",
+          "url": "https://www.emiratesnbd.com/",
+          "why": "the site refused the scanner (HTTP 403)"
+        }
+      ],
       "score": 0,
-      "level": null,
-      "items": [],
-      "requests": 0
+      "level": {
+        "id": "not-yet",
+        "en": "Not yet",
+        "ar": "غير جاهز بعد"
+      },
+      "items": [
+        {
+          "id": "mcp",
+          "max": 30,
+          "points": 0,
+          "evidence": null,
+          "note": "No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site.",
+          "status": "fail"
+        },
+        {
+          "id": "api_docs",
+          "max": 15,
+          "points": 0,
+          "evidence": null,
+          "note": "The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser.",
+          "status": "fail"
+        },
+        {
+          "id": "openapi",
+          "max": 15,
+          "points": 0,
+          "evidence": null,
+          "note": "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.",
+          "status": "fail"
+        },
+        {
+          "id": "llms_txt",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No valid llms.txt at https://www.emiratesnbd.com/llms.txt, https://apisouq.emiratesnbd.com/llms.txt.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_readable",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "The docs page needs a browser (JavaScript) to show its text: only 7 characters without one.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_signin",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow.",
+          "status": "fail"
+        },
+        {
+          "id": "arabic",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
+          "status": "fail"
+        }
+      ],
+      "requests": 15,
+      "rendered_pages": 1
     },
     {
       "name": "Careem",
@@ -1411,8 +1490,8 @@
       "country": "AE",
       "website": null,
       "developer_portal": null,
-      "note": "Not scanned. The website (noon.com) did not answer automated clients (timeout), so we could not load it to confirm the website and find a developer portal.",
-      "note_ar": "لم تُفحص. لم يستجب موقع noon.com للبرامج الآلية (انتهت المهلة)، فلم نتمكن من فتحه للتأكد من الموقع والبحث عن بوابة المطوّرين.",
+      "note": "Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.",
+      "note_ar": "لم يُفحص. يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية. أُعيد التحقق في 2026-12-10. لم نجد بوابة مطوّرين متاحة للجميع على نطاق استطعنا إثبات ملكيته لـ noon.",
       "status": "not-scanned",
       "blocked": [],
       "score": 0,
