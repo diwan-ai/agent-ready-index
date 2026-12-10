@@ -412,6 +412,16 @@ export async function checkOpenApi(get, ctx) {
       if (/(openapi|swagger|api-docs|postman_collection)[^/]*(\.(json|ya?ml))?$/i.test(p) || (/\.(json|ya?ml)$/i.test(p) && /(openapi|swagger|spec)/i.test(l))) linked.push(l);
     }
   }
+  // A portal that needs JavaScript: also use the links of the page opened in the headless browser
+  // (the browser result is cached, so this costs no new request when the API docs check opened it).
+  // A link counts when its address or its text names OpenAPI or Swagger; the file itself is checked below.
+  if (needsJs(ctx.portal) && ctx.render) {
+    const r = await ctx.render(ctx.portal.finalUrl || ctx.target.developer_portal);
+    for (const l of (r && r.ok && r.links) || []) {
+      if (!/^https?:/i.test(l.href) || !onDomains(l.href, ctx.domains)) continue;
+      if (/(openapi|swagger|api-docs|postman_collection)/i.test(l.href) || /\b(openapi|swagger)\b/i.test(l.text)) linked.unshift(l.href);
+    }
+  }
   const origin = new URL(ctx.portal.finalUrl || ctx.target.developer_portal).origin;
   const guesses = [`${origin}/openapi.json`, `${origin}/openapi.yaml`, `${origin}/swagger.json`];
   for (const url of [...new Set([...linked.slice(0, 3), ...guesses])].slice(0, 5)) {

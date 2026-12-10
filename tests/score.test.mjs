@@ -288,13 +288,31 @@ test("docs that need JavaScript: ONE page opened in a headless browser can show 
   assert.equal(api.points, 15, api.note);
   assert.equal(api.kind, "rendered");
   assert.equal(api.evidence, "https://docs.acme.sa/");
-  assert.deepEqual(client.renderedSeen, ["https://docs.acme.sa/"]);
+  // The real client caches browser pages, so one URL is opened once (the OpenAPI check may ask again).
+  assert.deepEqual([...new Set(client.renderedSeen)], ["https://docs.acme.sa/"]);
   // Agent-readable still needs text WITHOUT a browser: rendering never gives that item.
   assert.equal(r.items.find((i) => i.id === "agent_readable").points, 0);
 
   // No browser installed: the same docs get 0 for API docs.
   const r2 = await scanOrg(target, fakeClient(pages));
   assert.equal(r2.items.find((i) => i.id === "api_docs").points, 0);
+});
+
+test("docs that need JavaScript: an OpenAPI link shown only in the browser counts, when on the org's domain", async () => {
+  const shell = '<html lang="en"><body><div id="app"></div><script>window.x=1</script></body></html>';
+  const spec = "swagger: '2.0'\ninfo:\n  title: X\npaths:\n  /info: {}\n";
+  const pages = basePages({
+    "https://docs.acme.sa/": { text: shell },
+    "https://docs.acme.sa/api/v1/spec?download=true": { text: spec, contentType: "application/octet-stream" },
+  });
+  const rendered = { "https://docs.acme.sa/": { text: "GET https://api.acme.sa/v1/info", links: [
+    { href: "https://openapi.other.com/x.yaml", text: "OpenAPI elsewhere" },
+    { href: "https://docs.acme.sa/api/v1/spec?download=true", text: "Download OpenAPI file" },
+  ] } };
+  const r = await scanOrg(target, fakeClient(pages, {}, rendered));
+  const oa = r.items.find((i) => i.id === "openapi");
+  assert.equal(oa.points, 15, oa.note);
+  assert.equal(oa.evidence, "https://docs.acme.sa/api/v1/spec?download=true");
 });
 
 test("a docs page with content never goes to the browser", async () => {

@@ -1503,16 +1503,84 @@
       "sector": "consumer",
       "country": "AE",
       "kind": "company",
-      "website": null,
-      "developer_portal": null,
-      "note": "Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.",
-      "note_ar": "لم يُفحص. يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية. أُعيد التحقق في 2026-12-10. لم نجد بوابة مطوّرين متاحة للجميع على نطاق استطعنا إثبات ملكيته لـ noon.",
-      "status": "not-scanned",
-      "blocked": [],
+      "website": "https://www.noon.com/",
+      "developer_portal": "https://developer.noon.partners/",
+      "note": "The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). The developer portal developer.noon.partners exists (its TLS certificate names Noon E Commerce), but every page, also llms.txt and robots.txt, sends you to a partner login. There are no public API docs.",
+      "note_ar": "يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية (أُعيد التحقق في 2026-12-10). بوابة المطوّرين developer.noon.partners موجودة (شهادة TLS الخاصة بها صادرة باسم Noon E Commerce)، لكن كل صفحة فيها، ومنها llms.txt وrobots.txt، تحوّلك إلى صفحة تسجيل دخول الشركاء. لا يوجد توثيق متاح للجميع لواجهة برمجة التطبيقات (API).",
+      "status": "partly-blocked",
+      "blocked": [
+        {
+          "page": "website",
+          "url": "https://www.noon.com/",
+          "why": "the site did not answer (timeout)"
+        }
+      ],
       "score": 0,
-      "level": null,
-      "items": [],
-      "requests": 0
+      "level": {
+        "id": "not-yet",
+        "en": "Not yet",
+        "ar": "غير جاهز بعد"
+      },
+      "items": [
+        {
+          "id": "mcp",
+          "max": 30,
+          "points": 0,
+          "evidence": null,
+          "note": "No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site.",
+          "status": "fail"
+        },
+        {
+          "id": "api_docs",
+          "max": 15,
+          "points": 0,
+          "evidence": null,
+          "note": "The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser.",
+          "status": "fail"
+        },
+        {
+          "id": "openapi",
+          "max": 15,
+          "points": 0,
+          "evidence": null,
+          "note": "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.",
+          "status": "fail"
+        },
+        {
+          "id": "llms_txt",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No valid llms.txt at https://www.noon.com/llms.txt, https://developer.noon.partners/llms.txt.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_readable",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "The docs page needs a browser (JavaScript) to show its text: only 40 characters without one.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_signin",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow.",
+          "status": "fail"
+        },
+        {
+          "id": "arabic",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
+          "status": "fail"
+        }
+      ],
+      "requests": 17,
+      "rendered_pages": 1
     },
     {
       "name": "Al Rajhi Bank",
@@ -2230,22 +2298,11 @@
       "kind": "government",
       "website": "https://www.mofa.gov.sa/",
       "developer_portal": "https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx",
-      "note": "The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds from our scanner (checked with curl). The scanner gives up on a connection after 10 seconds, so every page counts as blocked. AI agents with a short timeout may meet the same wall.",
-      "note_ar": "الموقع يستجيب، لكن ببطء: في 2026-12-10، استغرق إنشاء الاتصال وحده من أداة الفحص لدينا نحو 20 ثانية (تحققنا باستخدام curl). تتوقف الأداة عن محاولة الاتصال بعد 10 ثوانٍ، لذا تُصنّف كل صفحة على أنها محجوبة. وقد يواجه وكلاء الذكاء الاصطناعي العائق نفسه إذا كانت مهلة الانتظار لديهم قصيرة.",
-      "status": "blocked",
-      "blocked": [
-        {
-          "page": "website",
-          "url": "https://www.mofa.gov.sa/",
-          "why": "the site did not answer (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "page": "developer_portal",
-          "url": "https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx",
-          "why": "the site did not answer (UND_ERR_CONNECT_TIMEOUT)"
-        }
-      ],
-      "score": 0,
+      "note": "The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds (checked with curl). Node's built-in fetch stops a connection after 10 seconds, so the first scan saw every page as blocked. The scanner now waits up to 60 seconds for this site. AI agents with a short timeout may still meet this wall.",
+      "note_ar": "الموقع يستجيب، لكن ببطء: في 2026-12-10 استغرق إنشاء الاتصال وحده نحو 20 ثانية (تحققنا باستخدام curl). تتوقف أداة fetch المدمجة في Node عن محاولة الاتصال بعد 10 ثوانٍ، لذا صنّف الفحص الأول كل الصفحات على أنها محجوبة. تنتظر أداة الفحص الآن هذا الموقع حتى 60 ثانية. وقد يواجه وكلاء الذكاء الاصطناعي هذا العائق إذا كانت مهلة الانتظار لديهم قصيرة.",
+      "status": "scanned",
+      "blocked": [],
+      "score": 10,
       "level": {
         "id": "not-yet",
         "en": "Not yet",
@@ -2265,32 +2322,32 @@
           "max": 15,
           "points": 0,
           "evidence": null,
-          "note": "Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT).",
-          "status": "blocked"
+          "note": "The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read.",
+          "status": "fail"
         },
         {
           "id": "openapi",
           "max": 15,
           "points": 0,
           "evidence": null,
-          "note": "Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT).",
-          "status": "blocked"
+          "note": "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.",
+          "status": "fail"
         },
         {
           "id": "llms_txt",
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "llms.txt: the site did not answer (UND_ERR_CONNECT_TIMEOUT).",
-          "status": "blocked"
+          "note": "No valid llms.txt at https://www.mofa.gov.sa/llms.txt.",
+          "status": "fail"
         },
         {
           "id": "agent_readable",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). AI agents may meet the same wall.",
-          "status": "blocked"
+          "points": 10,
+          "evidence": "https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx",
+          "note": "Docs load without a browser (5489 characters of text) and robots.txt does not block AI agents.",
+          "status": "pass"
         },
         {
           "id": "agent_signin",
@@ -2305,11 +2362,11 @@
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT).",
-          "status": "blocked"
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://www.mofa.gov.sa/ar/OpenData/Pages/APIDocs.aspx), but it is not developer docs.",
+          "status": "fail"
         }
       ],
-      "requests": 7
+      "requests": 13
     },
     {
       "name": "Saudi National Address",
@@ -2631,6 +2688,85 @@
         }
       ],
       "requests": 10
+    },
+    {
+      "name": "Wathq",
+      "sector": "government",
+      "country": "SA",
+      "kind": "government",
+      "website": "https://wathq.sa/",
+      "developer_portal": "https://wathq.sa/apis/national-address",
+      "note": null,
+      "note_ar": null,
+      "status": "scanned",
+      "blocked": [],
+      "score": 30,
+      "level": {
+        "id": "early",
+        "en": "Early",
+        "ar": "في مرحلة مبكرة"
+      },
+      "items": [
+        {
+          "id": "mcp",
+          "max": 30,
+          "points": 0,
+          "evidence": null,
+          "note": "No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site.",
+          "status": "fail"
+        },
+        {
+          "id": "api_docs",
+          "max": 15,
+          "points": 15,
+          "evidence": "https://wathq.sa/apis/national-address",
+          "note": "The docs need JavaScript. Opened in a headless browser, they show real endpoints (for example \"https://api.wathq.sa/spl/national/address\").",
+          "status": "pass",
+          "kind": "rendered"
+        },
+        {
+          "id": "openapi",
+          "max": 15,
+          "points": 15,
+          "evidence": "https://wathq.sa/api/v1/products/national-address/spec?download=true",
+          "note": "OpenAPI 2.0 file, public and machine-readable.",
+          "status": "pass"
+        },
+        {
+          "id": "llms_txt",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No valid llms.txt at https://wathq.sa/llms.txt.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_readable",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "The docs page needs a browser (JavaScript) to show its text: only 18 characters without one.",
+          "status": "fail"
+        },
+        {
+          "id": "agent_signin",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow.",
+          "status": "fail"
+        },
+        {
+          "id": "arabic",
+          "max": 10,
+          "points": 0,
+          "evidence": null,
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
+          "status": "fail"
+        }
+      ],
+      "requests": 12,
+      "rendered_pages": 1
     }
   ]
 }

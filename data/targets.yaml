@@ -9,7 +9,8 @@
 #                     counts as the organisation's, not the whole vendor domain.
 #   kind              company (the default) or government (a government platform: open data portal, national ID,
 #                     tax or address service). Sector ids follow the Diwan taxonomy where we can (government, telecom ...).
-#   timeout_seconds   a longer timeout for a slow site (the default is 15 seconds).
+#   timeout_seconds   a longer timeout for a slow site (the default is 15 seconds). It covers the network connection too.
+#   ip_family         4 or 6: connect only over IPv4 or only over IPv6 (for a site that answers on one of them only).
 #   note / note_ar    why an organisation is not scanned, or a short fact about the scan (English / Arabic).
 - name: Salla
   sector: e-commerce
@@ -117,9 +118,11 @@
 - name: noon
   sector: consumer
   country: AE
-  note: Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
-  note_ar: لم يُفحص. يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية. أُعيد التحقق في 2026-12-10. لم نجد بوابة مطوّرين متاحة للجميع على نطاق استطعنا إثبات ملكيته لـ noon.
-
+  website: https://www.noon.com/
+  developer_portal: https://developer.noon.partners/   # TLS certificate of *.noon.partners is issued to "Noon E Commerce" (Dubai); every page sends you to a partner login
+  timeout_seconds: 60
+  note: The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). The developer portal developer.noon.partners exists (its TLS certificate names Noon E Commerce), but every page, also llms.txt and robots.txt, sends you to a partner login. There are no public API docs.
+  note_ar: يغلق الموقع (noon.com) الاتصال عند الوصول إليه بأدوات آلية، مع ظهور خطأ HTTP/2، حتى مع مهلة انتظار قدرها 90 ثانية ومتصفح بلا واجهة رسومية (أُعيد التحقق في 2026-12-10). بوابة المطوّرين developer.noon.partners موجودة (شهادة TLS الخاصة بها صادرة باسم Noon E Commerce)، لكن كل صفحة فيها، ومنها llms.txt وrobots.txt، تحوّلك إلى صفحة تسجيل دخول الشركاء. لا يوجد توثيق متاح للجميع لواجهة برمجة التطبيقات (API).
 # --- Added 2026-12-10: government platforms, banks and telcos with a public developer offer. ---
 # Each URL was checked live on 2026-12-10. The developer portal is on the owner's own domain.
 - name: UAE PASS
@@ -158,8 +161,9 @@
   country: SA
   website: https://www.mofa.gov.sa/
   developer_portal: https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx   # open data API docs of the Ministry of Foreign Affairs
-  note: "The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds from our scanner (checked with curl). The scanner gives up on a connection after 10 seconds, so every page counts as blocked. AI agents with a short timeout may meet the same wall."
-  note_ar: "الموقع يستجيب، لكن ببطء: في 2026-12-10، استغرق إنشاء الاتصال وحده من أداة الفحص لدينا نحو 20 ثانية (تحققنا باستخدام curl). تتوقف الأداة عن محاولة الاتصال بعد 10 ثوانٍ، لذا تُصنّف كل صفحة على أنها محجوبة. وقد يواجه وكلاء الذكاء الاصطناعي العائق نفسه إذا كانت مهلة الانتظار لديهم قصيرة."
+  timeout_seconds: 60
+  note: "The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds (checked with curl). Node's built-in fetch stops a connection after 10 seconds, so the first scan saw every page as blocked. The scanner now waits up to 60 seconds for this site. AI agents with a short timeout may still meet this wall."
+  note_ar: "الموقع يستجيب، لكن ببطء: في 2026-12-10 استغرق إنشاء الاتصال وحده نحو 20 ثانية (تحققنا باستخدام curl). تتوقف أداة fetch المدمجة في Node عن محاولة الاتصال بعد 10 ثوانٍ، لذا صنّف الفحص الأول كل الصفحات على أنها محجوبة. تنتظر أداة الفحص الآن هذا الموقع حتى 60 ثانية. وقد يواجه وكلاء الذكاء الاصطناعي هذا العائق إذا كانت مهلة الانتظار لديهم قصيرة."
 - name: ZATCA
   kind: government
   sector: government
@@ -206,3 +210,10 @@
   country: SA
   website: https://sa.zain.com/
   developer_portal: https://developer.sa.zain.com/    # on zain.com
+- name: Wathq
+  kind: government
+  sector: government
+  country: SA
+  website: https://wathq.sa/                  # "Government data verification platform"; developer.wathq.sa redirects here; contact hd@elm.sa (run by Elm)
+  developer_portal: https://wathq.sa/apis/national-address   # one of the 7 public API docs pages in the catalogue wathq.sa/apis (linked from wathq.sa); each page has the endpoints and an OpenAPI file
+  timeout_seconds: 60

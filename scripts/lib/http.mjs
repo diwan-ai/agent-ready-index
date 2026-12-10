@@ -3,6 +3,10 @@
 // - It reads robots.txt once per host and obeys it.
 // - Every request has a timeout (15 s, or longer for a slow site). Requests to one host wait a little between them.
 // - Every answer is cached, so the same URL is fetched only once per scan.
+// - The timeout covers the network connection too. Node's built-in fetch stops a connection
+//   after 10 seconds, whatever the timeout, so we use undici (the same fetch, as a package) with our own limit.
+
+import { fetch as undiciFetch, Agent } from "undici";
 
 export const USER_AGENT = "DiwanAgentReadyScanner/0.1 (+https://github.com/diwan-ai/agent-ready-index)";
 export const ROBOTS_TOKEN = "DiwanAgentReadyScanner";
@@ -80,7 +84,18 @@ export function looksBlocked(status, headers, text) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function createClient({ fetchImpl = globalThis.fetch, log = () => {}, gapMs = HOST_GAP_MS, retryMs = RETRY_429_MS, timeoutMs = TIMEOUT_MS, renderImpl = null } = {}) {
+// A fetch whose connection timeout is `timeoutMs` (and optionally only IPv4 or IPv6: family 4 or 6).
+export function makeFetch({ timeoutMs = TIMEOUT_MS, family = null } = {}) {
+  const dispatcher = new Agent({
+    connect: { timeout: timeoutMs, ...(family ? { family } : {}) },
+    headersTimeout: timeoutMs,
+    bodyTimeout: timeoutMs,
+  });
+  return (url, opts) => undiciFetch(url, { ...opts, dispatcher });
+}
+
+export function createClient({ fetchImpl = null, family = null, log = () => {}, gapMs = HOST_GAP_MS, retryMs = RETRY_429_MS, timeoutMs = TIMEOUT_MS, renderImpl = null } = {}) {
+  if (!fetchImpl) fetchImpl = makeFetch({ timeoutMs, family });
   const cache = new Map();
   const robotsCache = new Map();
   const lastHit = new Map();

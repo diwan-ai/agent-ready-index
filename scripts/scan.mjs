@@ -47,7 +47,10 @@ for (const t of targets) {
   const client = createClient({
     log: verbose ? (m) => console.error(`  [${t.name}] ${m}`) : () => {},
     // A slow site can get a longer timeout in targets.yaml (timeout_seconds).
+    // The timeout also covers the network connection (some sites take 20 seconds to connect).
     ...(t.timeout_seconds ? { timeoutMs: t.timeout_seconds * 1000 } : {}),
+    // ip_family: 4 or 6, for a site that only answers on one of them.
+    ...(t.ip_family ? { family: t.ip_family } : {}),
     renderImpl: browser ? browser.render : null,
   });
   const res = await scanOrg(t, client);

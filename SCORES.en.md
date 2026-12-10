@@ -4,7 +4,7 @@
 
 Scan: **2026-12** (run on 2026-12-10). Method: [v0.2](METHOD.en.md). Raw data: [data/scans/2026-12.json](data/scans/2026-12.json).
 
-Organisations: 34. Scanned: 32 (7 of them partly blocked). Blocked: 1. Not scanned: 1. Government platforms: 7.
+Organisations: 35. Scanned: 35 (8 of them partly blocked). Blocked: 0. Not scanned: 0. Government platforms: 8.
 
 Every point links to the page that proves it. A score is a starting point, not a judgement. Each organisation gets steps to raise its score, and we will gladly re-scan anyone who improves. To send a correction, open an issue.
 
@@ -28,14 +28,14 @@ The list is in A to Z order.
 | [Mashreq](#org-mashreq) | banking | AE | 10 | Not yet | Scanned |
 | [Morocco Open Data](#org-morocco-open-data) | government | MA | 20 | Early | Scanned |
 | [Moyasar](#org-moyasar) | payments | SA | 55 | On the way | Scanned |
-| [noon](#org-noon) | consumer | AE | — | — | Not scanned |
+| [noon](#org-noon) | consumer | AE | 0 | Not yet | Scanned, partly blocked |
 | [Ooredoo](#org-ooredoo) | telecom | QA | 60 | On the way | Scanned, partly blocked |
 | [Paymob](#org-paymob) | payments | EG | 80 | Agent-ready | Scanned |
 | [Qatar Open Data](#org-qatar-open-data) | government | QA | 10 | Not yet | Scanned |
 | [Qoyod](#org-qoyod) | business-software | SA | 15 | Not yet | Scanned, partly blocked |
 | [Riyad Bank](#org-riyad-bank) | banking | SA | 10 | Not yet | Scanned |
 | [Salla](#org-salla) | e-commerce | SA | 80 | Agent-ready | Scanned |
-| [Saudi MOFA Open Data](#org-saudi-mofa-open-data) | government | SA | 0 | Not yet | Blocked |
+| [Saudi MOFA Open Data](#org-saudi-mofa-open-data) | government | SA | 10 | Not yet | Scanned |
 | [Saudi National Address](#org-saudi-national-address) | government | SA | 10 | Not yet | Scanned |
 | [stc](#org-stc) | telecom | SA | 0 | Not yet | Scanned |
 | [Tabby](#org-tabby) | fintech | AE | 65 | On the way | Scanned |
@@ -45,6 +45,7 @@ The list is in A to Z order.
 | [UAE PASS](#org-uae-pass) | government | AE | 45 | Early | Scanned |
 | [Unifonic](#org-unifonic) | messaging | SA | 25 | Early | Scanned |
 | [Wafeq](#org-wafeq) | business-software | SA | 75 | On the way | Scanned |
+| [Wathq](#org-wathq) | government | SA | 30 | Early | Scanned |
 | [Zain KSA](#org-zain-ksa) | telecom | SA | 0 | Not yet | Scanned, partly blocked |
 | [ZATCA](#org-zatca) | government | SA | 10 | Not yet | Scanned, partly blocked |
 | [Zid](#org-zid) | e-commerce | SA | 60 | On the way | Scanned |
@@ -407,7 +408,32 @@ How to improve:
 
 ### noon
 
-Not scanned. The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). We found no public developer portal on a domain we could prove is noon's.
+Score: **0 / 100** (Not yet). Website: https://www.noon.com/. Developer portal: https://developer.noon.partners/.
+
+Blocked: website (the site did not answer (timeout)). Items that need these pages are marked "blocked", not "missing".
+
+Note: The website (noon.com) closes the connection for automated clients (HTTP/2 error), also with a 90-second timeout and a headless browser (checked again 2026-12-10). The developer portal developer.noon.partners exists (its TLS certificate names Noon E Commerce), but every page, also llms.txt and robots.txt, sends you to a partner login. There are no public API docs.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path), also after opening a JavaScript docs page in a headless browser. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.noon.com/llms.txt, https://developer.noon.partners/llms.txt. |
+| Agent-readable documentation | 0 / 10 | — | The docs page needs a browser (JavaScript) to show its text: only 40 characters without one. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-ooredoo"></a>
 
@@ -559,27 +585,28 @@ How to improve:
 
 ### Saudi MOFA Open Data
 
-Score: **0 / 100** (Not yet). Website: https://www.mofa.gov.sa/. Developer portal: https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx.
+Score: **10 / 100** (Not yet). Website: https://www.mofa.gov.sa/. Developer portal: https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx.
 
-Blocked: website (the site did not answer (UND_ERR_CONNECT_TIMEOUT)); developer portal (the site did not answer (UND_ERR_CONNECT_TIMEOUT)). Items that need these pages are marked "blocked", not "missing".
-
-Note: The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds from our scanner (checked with curl). The scanner gives up on a connection after 10 seconds, so every page counts as blocked. AI agents with a short timeout may meet the same wall.
+Note: The site answers, but slowly: on 2026-12-10 the network connection alone took about 20 seconds (checked with curl). Node's built-in fetch stops a connection after 10 seconds, so the first scan saw every page as blocked. The scanner now waits up to 60 seconds for this site. AI agents with a short timeout may still meet this wall.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
 | Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
-| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
-| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
-| llms.txt | 0 / 10 (blocked) | — | llms.txt: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
-| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). AI agents may meet the same wall. |
+| Public API documentation | 0 / 15 | — | The developer portal loads, but the scanner found no endpoint (method + path) in the docs pages it read. |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://www.mofa.gov.sa/llms.txt. |
+| Agent-readable documentation | 10 / 10 | [evidence](https://www.mofa.gov.sa/en/OpenData/Pages/APIDocs.aspx) | Docs load without a browser (5489 characters of text) and robots.txt does not block AI agents. |
 | Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 (blocked) | — | Developer portal: the site did not answer (UND_ERR_CONNECT_TIMEOUT). |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. An Arabic page exists (https://www.mofa.gov.sa/ar/OpenData/Pages/APIDocs.aspx), but it is not developer docs. |
 
 How to improve:
 
-- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
 - Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Publish public API docs that show real endpoints and open without a sign-in.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
 - Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-saudi-national-address"></a>
 
@@ -789,6 +816,30 @@ Score: **75 / 100** (On the way). Website: https://www.wafeq.com/. Developer por
 How to improve:
 
 - Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
+
+<a id="org-wathq"></a>
+
+### Wathq
+
+Score: **30 / 100** (Early). Website: https://wathq.sa/. Developer portal: https://wathq.sa/apis/national-address.
+
+| Item | Points | Evidence | Note |
+|---|---|---|---|
+| Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
+| Public API documentation | 15 / 15 | [evidence](https://wathq.sa/apis/national-address) | The docs need JavaScript. Opened in a headless browser, they show real endpoints (for example "https://api.wathq.sa/spl/national/address"). |
+| OpenAPI description | 15 / 15 | [evidence](https://wathq.sa/api/v1/products/national-address/spec?download=true) | OpenAPI 2.0 file, public and machine-readable. |
+| llms.txt | 0 / 10 | — | No valid llms.txt at https://wathq.sa/llms.txt. |
+| Agent-readable documentation | 0 / 10 | — | The docs page needs a browser (JavaScript) to show its text: only 18 characters without one. |
+| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
+
+How to improve:
+
+- Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
+- Add an llms.txt file at the root of the docs site (see llmstxt.org).
+- Make the docs show their text without JavaScript, and do not block AI agents in robots.txt.
+- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
 - Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-zain-ksa"></a>
