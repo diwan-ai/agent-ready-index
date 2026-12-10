@@ -1,5 +1,15 @@
 <p align="center"><img src="assets/banner.jpg" alt="Agent-Ready Index: an Islamic star pattern turning into circuit lines (AI-generated image)" width="100%"></p>
 
+<p align="center">
+
+[![test](https://github.com/diwan-ai/agent-ready-index/actions/workflows/test.yml/badge.svg)](https://github.com/diwan-ai/agent-ready-index/actions/workflows/test.yml)
+[![code: MIT](https://img.shields.io/badge/code-MIT-blue)](https://github.com/diwan-ai/agent-ready-index/blob/main/LICENSE)
+[![data: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-1f6f4a)](https://github.com/diwan-ai/agent-ready-index/blob/main/LICENSE-DATA)
+[![method: v0.1](https://img.shields.io/badge/method-v0.1-c9a227)](https://github.com/diwan-ai/agent-ready-index/blob/main/METHOD.en.md)
+[![website](https://img.shields.io/website?url=https%3A%2F%2Fdiwan-ai.github.io&label=website)](https://diwan-ai.github.io)
+
+</p>
+
 # The Agent-Ready Index
 
 [العربية](README.md)
