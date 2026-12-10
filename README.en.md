@@ -30,6 +30,6 @@ The full rules are in [METHOD.en.md](METHOD.en.md).
 
 ## Status
 
-The first scan is in preparation. The list of organisations is in [data/targets.yaml](data/targets.yaml). Suggest an organisation by opening an issue.
+The first scan is out (December 2026): see [SCORES.en.md](SCORES.en.md). The list of organisations is in [data/targets.yaml](data/targets.yaml). Suggest an organisation by opening an issue.
 
 The latest scores, with evidence for every point, are in [SCORES.en.md](SCORES.en.md).
