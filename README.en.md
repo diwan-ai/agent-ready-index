@@ -7,6 +7,7 @@
 [![data: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-1f6f4a)](https://github.com/diwan-ai/agent-ready-index/blob/main/LICENSE-DATA)
 [![method: v0.1](https://img.shields.io/badge/method-v0.1-c9a227)](https://github.com/diwan-ai/agent-ready-index/blob/main/METHOD.en.md)
 [![website](https://img.shields.io/website?url=https%3A%2F%2Fdiwan-ai.github.io&label=website)](https://diwan-ai.github.io)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-diwan--ai%2Fagent--ready--index-yellow)](https://huggingface.co/datasets/diwan-ai/agent-ready-index)
 
 </p>
 
