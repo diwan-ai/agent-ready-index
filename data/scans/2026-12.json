@@ -782,19 +782,13 @@
       "developer_portal": "https://docs.tarabut.com/",
       "note": null,
       "note_ar": null,
-      "status": "partly-blocked",
-      "blocked": [
-        {
-          "page": "developer_portal",
-          "url": "https://docs.tarabut.com/",
-          "why": "the site refused the scanner (HTTP 429)"
-        }
-      ],
-      "score": 10,
+      "status": "scanned",
+      "blocked": [],
+      "score": 45,
       "level": {
-        "id": "not-yet",
-        "en": "Not yet",
-        "ar": "غير جاهز بعد"
+        "id": "early",
+        "en": "Early",
+        "ar": "في مرحلة مبكرة"
       },
       "items": [
         {
@@ -808,18 +802,18 @@
         {
           "id": "api_docs",
           "max": 15,
-          "points": 0,
-          "evidence": null,
-          "note": "Developer portal: the site refused the scanner (HTTP 429).",
-          "status": "blocked"
+          "points": 15,
+          "evidence": "https://docs.tarabut.com/reference/createaccesstokenv2.md",
+          "note": "API reference shows real endpoints (for example \"paths: /token\").",
+          "status": "pass"
         },
         {
           "id": "openapi",
           "max": 15,
           "points": 0,
           "evidence": null,
-          "note": "Developer portal: the site refused the scanner (HTTP 429).",
-          "status": "blocked"
+          "note": "No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json.",
+          "status": "fail"
         },
         {
           "id": "llms_txt",
@@ -832,29 +826,29 @@
         {
           "id": "agent_readable",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "Developer portal: the site refused the scanner (HTTP 429). AI agents may meet the same wall.",
-          "status": "blocked"
+          "points": 10,
+          "evidence": "https://docs.tarabut.com/reference",
+          "note": "Docs load without a browser (2865 characters of text) and robots.txt does not block AI agents.",
+          "status": "pass"
         },
         {
           "id": "agent_signin",
           "max": 10,
-          "points": 0,
-          "evidence": null,
-          "note": "No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow.",
-          "status": "fail"
+          "points": 10,
+          "evidence": "https://docs.tarabut.com/reference",
+          "note": "The docs describe an OAuth flow where a user gives an app limited access.",
+          "status": "pass"
         },
         {
           "id": "arabic",
           "max": 10,
           "points": 0,
           "evidence": null,
-          "note": "Developer portal: the site refused the scanner (HTTP 429).",
-          "status": "blocked"
+          "note": "No Arabic developer docs found (no lang=\"ar\" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic.",
+          "status": "fail"
         }
       ],
-      "requests": 10
+      "requests": 17
     },
     {
       "name": "Foodics",

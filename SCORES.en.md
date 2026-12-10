@@ -4,7 +4,7 @@
 
 Scan: **2026-12** (run on 2026-12-10). Method: [v0.2](METHOD.en.md). Raw data: [data/scans/2026-12.json](data/scans/2026-12.json).
 
-Organisations: 20. Scanned: 19 (4 of them partly blocked). Blocked: 0. Not scanned: 1.
+Organisations: 20. Scanned: 19 (3 of them partly blocked). Blocked: 0. Not scanned: 1.
 
 Every point links to the page that proves it. A score is a starting point, not a judgement. Each organisation gets steps to raise its score, and we will gladly re-scan anyone who improves. To send a correction, open an issue.
 
@@ -30,7 +30,7 @@ The list is in A to Z order.
 | [Tabby](#org-tabby) | fintech | AE | 60 | On the way | Scanned |
 | [Tamara](#org-tamara) | fintech | SA | 35 | Early | Scanned |
 | [Tap Payments](#org-tap-payments) | payments | KW | 35 | Early | Scanned |
-| [Tarabut](#org-tarabut) | open-banking | BH | 10 | Not yet | Scanned, partly blocked |
+| [Tarabut](#org-tarabut) | open-banking | BH | 45 | Early | Scanned |
 | [Unifonic](#org-unifonic) | messaging | SA | 25 | Early | Scanned |
 | [Wafeq](#org-wafeq) | business-software | SA | 75 | On the way | Scanned |
 | [Zid](#org-zid) | e-commerce | SA | 60 | On the way | Scanned |
@@ -421,25 +421,23 @@ How to improve:
 
 ### Tarabut
 
-Score: **10 / 100** (Not yet). Website: https://tarabut.com/. Developer portal: https://docs.tarabut.com/.
-
-Blocked: developer portal (the site refused the scanner (HTTP 429)). Items that need these pages are marked "blocked", not "missing".
+Score: **45 / 100** (Early). Website: https://tarabut.com/. Developer portal: https://docs.tarabut.com/.
 
 | Item | Points | Evidence | Note |
 |---|---|---|---|
 | Official MCP server | 0 / 30 | — | No record in the official MCP Registry under the organisation's domain, and no MCP page found on its developer site. |
-| Public API documentation | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 429). |
-| OpenAPI description | 0 / 15 (blocked) | — | Developer portal: the site refused the scanner (HTTP 429). |
+| Public API documentation | 15 / 15 | [evidence](https://docs.tarabut.com/reference/createaccesstokenv2.md) | API reference shows real endpoints (for example "paths: /token"). |
+| OpenAPI description | 0 / 15 | — | No public OpenAPI (or Postman) file found: not linked from the docs and not at /openapi.json, /openapi.yaml or /swagger.json. |
 | llms.txt | 10 / 10 | [evidence](https://tarabut.com/llms.txt) | Valid llms.txt (plain text that starts with a # title). |
-| Agent-readable documentation | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 429). AI agents may meet the same wall. |
-| Safe agent sign-in | 0 / 10 | — | No public OAuth metadata, and the docs pages the scanner read do not describe a user OAuth flow. |
-| Arabic | 0 / 10 (blocked) | — | Developer portal: the site refused the scanner (HTTP 429). |
+| Agent-readable documentation | 10 / 10 | [evidence](https://docs.tarabut.com/reference) | Docs load without a browser (2865 characters of text) and robots.txt does not block AI agents. |
+| Safe agent sign-in | 10 / 10 | [evidence](https://docs.tarabut.com/reference) | The docs describe an OAuth flow where a user gives an app limited access. |
+| Arabic | 0 / 10 | — | No Arabic developer docs found (no lang="ar" docs page, no Arabic docs at /ar/ or linked from the portal), and the docs the scanner read do not say the API supports Arabic. |
 
 How to improve:
 
-- Let well-behaved scanners and AI agents read your public pages. Bot protection can stay on private pages.
 - Publish an official MCP server that acts on account data, and list it in the official MCP Registry under your own domain.
-- Offer OAuth with limited scopes so an agent can act for a user, and document the flow.
+- Publish your OpenAPI file at a public URL and link to it from the docs.
+- Add an Arabic version of the developer docs (and say in the docs if the API supports Arabic).
 
 <a id="org-unifonic"></a>
 
